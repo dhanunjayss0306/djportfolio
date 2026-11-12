@@ -3,7 +3,6 @@ import './App.css'
 import { supabase } from './lib/supabase'
 import profilePhoto from './assets/20251129_170634.jpg'
 import heroTopPhoto from './assets/hero-top-photo.jpg'
-import pushingCartoon from './assets/cartoon-pushing-transparent.png'
 import skillProgramming from './assets/skill-programming.jpg'
 import skillWeb from './assets/skill-web.jpg'
 import skillAi from './assets/skill-ai.jpg'
@@ -21,7 +20,6 @@ import workGlobaltap from './assets/work-globaltap.jpg'
 import logoDj from './assets/logo-dj.jpg'
 import logoDjTransparent from './assets/logo-dj-transparent.png'
 import { projectDetails } from './projectDetails.js'
-import heroPhoto from './assets/image.png'
 import quizCertificate from './assets/WhatsApp Image 2026-08-06 at 19.13.23.jpeg'
 import googleCertificate from './assets/Screenshot 2026-09-06 220049.png'
 import hackapCertificate from './assets/WhatsApp Image 2026-09-06 at 22.15.57.jpeg'
@@ -54,16 +52,16 @@ const defaultJourney = {
   intro: "Yeah, that's my schooling journey, from 2007 to the things I'm building today.",
   schoolTitle: 'DePaul School',
   schoolSubtitle: 'Ukkunagaram',
-  schoolText: 'I was born in 2007 and studied from second class through tenth class at DePaul School, Sector 8, Ukkunagaram, Visakhapatnam.',
+  schoolText: 'From 2007, I studied 2nd to 10th class at DePaul School, Sector 8, Ukkunagaram, Visakhapatnam.',
   collegeTitle: 'Sree Chaitanya',
   collegeSubtitle: 'Vijayawada',
-  collegeText: 'After completing my tenth in 2022, I studied at Sree Chaitanya, Mayuri Bhavan, 100 Feet Road, Ganavaram, Vijayawada.',
+  collegeText: 'After 10th in 2022, I studied at Sree Chaitanya, Vijayawada.',
   universityTitle: 'Andhra University',
   universitySubtitle: 'CSE branch',
-  universityText: "I completed my B.Tech first year and now I'm studying my second year in Computer Science and Engineering at Andhra University.",
+  universityText: "2nd-year B.Tech CSE at Andhra University.",
   iitTitle: 'IIT Madras',
   iitSubtitle: 'BS degree',
-  iitText: "Alongside university, I'm pursuing a BS online degree at IIT Madras, currently in the foundation level.",
+  iitText: "Alongside, a BS online degree at IIT Madras, foundation level.",
   schoolImage: schoolPhoto,
   collegeImage: collegePhoto,
   universityImage: andhraPhoto,
@@ -73,13 +71,13 @@ const defaultJourney = {
 const defaultCertificateCopy = certificates.map(([title, image, alt], index) => ({ id: `certificate-${index + 1}`, title, image, alt }))
 
 const defaultWork = [
-  { id: 'sasyasakhi', title: 'SasyaSakhi', description: 'AI farming assistant for Indian farmers, in Telugu and English: soil report, crop suitability for paddy, cotton and chilli, fertilizer doses, weather and crop calendar. Team Footprints, AgriTech Summit 2026.', github_url: 'https://github.com/dhanunjayss0306/SasyaSakhi', live_url: '', image_url: workSasyasakhi, sort_order: 1, status: 'Hackathon prototype' },
+  { id: 'sasyasakhi', title: 'SasyaSakhi', description: 'AI farming assistant in Telugu and English: soil report, crop advice, fertilizer doses, weather and crop calendar. Team Footprints, AgriTech Summit 2026.', github_url: 'https://github.com/dhanunjayss0306/SasyaSakhi', live_url: '', image_url: workSasyasakhi, sort_order: 1, status: 'Hackathon prototype' },
   { id: 'virun', title: 'Virun', description: 'AI-powered tourism marketplace combining personalized itineraries with verified local expertise.', github_url: 'https://github.com/KinGMssN/virun', live_url: 'https://kingmssn.github.io/virun/', image_url: workVirun, sort_order: 2, status: 'Hackathon build' },
-  { id: 'vr-fitness-gym', title: 'VR Fitness Gym', description: 'Website for VR Fitness Gym in Visakhapatnam, with static, dynamic and dynamic-plus-AI options explained for the gym owner.', github_url: '', live_url: '', image_url: workVrgym, sort_order: 3, status: 'Client website' },
-  { id: 'persona', title: 'Persona', description: 'Personal reminder and planner app: calendar, voice-to-calendar, journal, reminders, group tasks and a personal AI from your own data.', github_url: 'https://github.com/dhanunjayss0306/Persona-', live_url: 'https://dhanunjayss0306.github.io/Persona-/', image_url: workPersona, sort_order: 4, status: 'Fullstack app' },
+  { id: 'vr-fitness-gym', title: 'VR Fitness Gym', description: 'Website for VR Fitness Gym, Visakhapatnam, with static, dynamic and AI options.', github_url: '', live_url: '', image_url: workVrgym, sort_order: 3, status: 'Client website' },
+  { id: 'persona', title: 'Persona', description: 'Reminder and planner app: calendar, voice input, journal, reminders, and a personal AI from your own data.', github_url: 'https://github.com/dhanunjayss0306/Persona-', live_url: 'https://dhanunjayss0306.github.io/Persona-/', image_url: workPersona, sort_order: 4, status: 'Fullstack app' },
   { id: 'quantum-routing', title: 'Quantum Geometry Routing', description: 'Hackathon build for quantum geometry routing, with a live frontend and backend.', github_url: 'https://github.com/dhanunjayss0306/quantum-geometry-routing', live_url: 'https://quantum-geometry-routing.pages.dev', image_url: workQuantum, sort_order: 6, status: 'Hackathon build' },
-  { id: 'sapss', title: 'SAPSS', description: 'Smart and Automated Public Sanitation System for the Vishwakarma Awards 2026-27 Stage 2, team lead. IoT event-driven auto-cleaning concept for high-traffic public toilets.', github_url: '', live_url: '', image_url: workSapss, sort_order: 7, status: 'Vishwakarma Stage 2' },
-  { id: 'suren-pastries', title: 'Suren Pastries', description: 'A completed pastry ordering website with accounts and ordering flows. Security checks, deployment, and payment integration are still being finalized while testing continues.', github_url: '', live_url: 'https://suren-pastries-754v.onrender.com/home', image_url: workSuren, sort_order: 9, status: 'Completed · testing' },
+  { id: 'sapss', title: 'SAPSS', description: 'IoT auto-cleaning concept for high-traffic public toilets. Vishwakarma Awards 2026-27 Stage 2, team lead.', github_url: '', live_url: '', image_url: workSapss, sort_order: 7, status: 'Vishwakarma Stage 2' },
+  { id: 'suren-pastries', title: 'Suren Pastries', description: 'Pastry ordering website with accounts and ordering flows. Testing continues.', github_url: '', live_url: 'https://suren-pastries-754v.onrender.com/home', image_url: workSuren, sort_order: 9, status: 'Completed · testing' },
 ]
 
 function readAdminStore(key, fallback) {
@@ -92,7 +90,7 @@ function readAdminStore(key, fallback) {
 }
 
 function AdminIcon() {
-  return <a className="admin-icon" href="#admin" aria-label="Open admin portal" title="Admin portal"><span>✦</span></a>
+  return <a className="admin-icon" href="#admin" aria-label="Open admin portal" title="Admin portal">Admin</a>
 }
 
 function VisualField({ mode }) {
@@ -105,76 +103,6 @@ function LogoCube() {
   return <button className="logo-cube" type="button" aria-label="DJ logo, click to rotate, double-click to go home" title="DJ logo: click to rotate, double-click to go home" onClick={() => setFlipped(!flipped)} onDoubleClick={(e) => { e.preventDefault(); goHome() }}><span className={flipped ? 'logo-cube__inner logo-cube__inner--flipped' : 'logo-cube__inner'}><span className="logo-cube__face logo-cube__face--front"><img src={logoDj} alt="DJ cartoon logo" /></span><span className="logo-cube__face logo-cube__face--back">DJ</span></span></button>
 }
 
-
-function ThreadCursor() {
-  const ref = useRef(null)
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return
-    const canvas = ref.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let w = canvas.width = window.innerWidth
-    let h = canvas.height = window.innerHeight
-    const onResize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight }
-    window.addEventListener('resize', onResize)
-    const mouse = { x: w / 2, y: h / 2 }
-    const onMove = (e) => { mouse.x = e.clientX; mouse.y = e.clientY }
-    window.addEventListener('mousemove', onMove)
-    const ripples = []
-    const onDown = (e) => ripples.push({ x: e.clientX, y: e.clientY, r: 0, a: 1 })
-    window.addEventListener('mousedown', onDown)
-    const threads = [
-      { lead: 0.65, follow: 0.78, color: '#ff4949', width: 2.5, dx: 0, dy: 0 },
-      { lead: 0.55, follow: 0.68, color: '#1d1d1f', width: 1.5, dx: -10, dy: 6 },
-      { lead: 0.48, follow: 0.60, color: '#ff8a8a', width: 2, dx: 10, dy: -6 },
-      { lead: 0.38, follow: 0.50, color: '#8a8a8a', width: 1.5, dx: -18, dy: -10 },
-    ].map((cfg) => ({ ...cfg, points: Array.from({ length: 14 }, () => ({ x: mouse.x, y: mouse.y })) }))
-    let raf = 0
-    const draw = () => {
-      ctx.clearRect(0, 0, w, h)
-      for (const th of threads) {
-        const tx = mouse.x + th.dx
-        const ty = mouse.y + th.dy
-        th.points[0].x += (tx - th.points[0].x) * th.lead
-        th.points[0].y += (ty - th.points[0].y) * th.lead
-        for (let i = 1; i < th.points.length; i++) {
-          th.points[i].x += (th.points[i - 1].x - th.points[i].x) * th.follow
-          th.points[i].y += (th.points[i - 1].y - th.points[i].y) * th.follow
-        }
-        ctx.beginPath()
-        ctx.moveTo(th.points[0].x, th.points[0].y)
-        for (let i = 1; i < th.points.length - 1; i++) {
-          const mx = (th.points[i].x + th.points[i + 1].x) / 2
-          const my = (th.points[i].y + th.points[i + 1].y) / 2
-          ctx.quadraticCurveTo(th.points[i].x, th.points[i].y, mx, my)
-        }
-        ctx.strokeStyle = th.color
-        ctx.lineWidth = th.width
-        ctx.lineCap = 'round'
-        ctx.stroke()
-      }
-      ctx.beginPath()
-      ctx.arc(mouse.x, mouse.y, 5, 0, Math.PI * 2)
-      ctx.fillStyle = '#ff4949'
-      ctx.fill()
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i]
-        r.r += 3; r.a -= 0.03
-        if (r.a <= 0) { ripples.splice(i, 1); continue }
-        ctx.beginPath()
-        ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2)
-        ctx.strokeStyle = `rgba(255, 73, 73, ${r.a})`
-        ctx.lineWidth = 2
-        ctx.stroke()
-      }
-      raf = window.requestAnimationFrame(draw)
-    }
-    raf = window.requestAnimationFrame(draw)
-    return () => { window.cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); window.removeEventListener('mousemove', onMove); window.removeEventListener('mousedown', onDown) }
-  }, [])
-  if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return null
-  return <canvas ref={ref} className="thread-cursor" aria-hidden="true" />
-}
 
 function PetWidget() {
   const [open, setOpen] = useState(false)
@@ -208,7 +136,7 @@ function PetWidget() {
   }
   return <>
     <button className={open ? "pet-widget pet-widget--open" : "pet-widget"} type="button" aria-label="Ask Dhanunjay a question" title="Ask Dhanunjay" onClick={() => { setOpen(true); setStep(1) }}><img src={logoDjTransparent} alt="DJ pet" /><span className="pet-widget__label">Ask DJ</span></button>
-    {open && <div className="modal" onClick={close}><div className="modal__panel modal__panel--pet" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={close} aria-label="Close">×</button><h2>Ask Dhanunjay<em>.</em></h2><p>This is not a chatbot. Your question goes to his mail, and he replies to your mail ID.</p>
+    {open && <div className="modal" onClick={close}><div className="modal__panel modal__panel--pet" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={close} aria-label="Close">×</button><h2>Ask Dhanunjay<em>.</em></h2><p>This is not a chatbot. Your question goes to his mail.</p>
       {step === 1 ? <form onSubmit={(e) => { e.preventDefault(); if (email.trim()) setStep(2) }}><label className="pet-form__label"><span>Your mail ID</span><input className="pet-form__input" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label><button className="admin-submit" type="submit">Next <span>→</span></button></form>
       : <form onSubmit={submit}><input type="text" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} className="pet-form__honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" /><label className="pet-form__label"><span>What is this about?</span><select className="pet-form__input" required value={category} onChange={(e) => setCategory(e.target.value)}><option value="">Choose one</option><option>Job</option><option>Internship</option><option>Portfolio feedback</option><option>General inquiry</option><option>Other</option></select></label><label className="pet-form__label"><span>Your question for Dhanunjay</span><textarea className="pet-form__input" rows="4" required minLength={10} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="Ask your question here..." /></label><p className="pet-form__note">From: {email}</p><button className="admin-submit" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send question'} <span>↗</span></button><button className="pet-form__back" type="button" onClick={() => setStep(1)}>← Change mail ID</button></form>}
       {status && <p className="admin-notice">{status}</p>}
@@ -217,7 +145,7 @@ function PetWidget() {
 }
 
 function PageHeader() {
-  return <><ThreadCursor /><header className="site-header"><LogoCube /><div className="header-tools"><a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a><SocialLinks /><AdminIcon /></div></header><PetWidget /></>
+  return <><header className="site-header"><LogoCube /><div className="header-tools"><a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a><SocialLinks /><AdminIcon /></div></header><PetWidget /></>
 }
 
 function Certificates({ mode, onToggle, certificateCopy }) {
@@ -228,10 +156,10 @@ function Certificates({ mode, onToggle, certificateCopy }) {
 
       <section className="certificates-hero">
         <VisualField mode={mode} />
-        <p className="section-label">A record of the journey <span>— 05</span></p>
+        <p className="section-label">A record of the journey <span>· 05</span></p>
         <div className="certificates-hero__content">
           <h1>My <em>certificates.</em></h1>
-          <p>These are a few of my achievements, certificates, and moments worth remembering.</p>
+          <p>A few achievements, certificates, and moments worth remembering.</p>
         </div>
       </section>
 
@@ -274,7 +202,7 @@ function Journey({ mode, onToggle, journey }) {
 
       <section className="journey-hero">
         <VisualField mode={mode} />
-        <p className="section-label">The long way around <span>— 05</span></p>
+        <p className="section-label">The long way around <span>· 05</span></p>
         <div className="journey-hero__content">
           <h1>My <em>journey.</em></h1>
           <p>{journey.intro}</p>
@@ -355,11 +283,11 @@ function ContactForm() {
     setStatus('Message received. I’ll get back to you soon.')
   }
 
-  return <section className="contact-section" id="contact"><div className="contact-section__heading"><p className="section-label">Contact Dhanunjay <span>— 05</span></p><h2>Tell me what<br /><em>you&apos;re building.</em></h2></div><form className="contact-form" onSubmit={submit}><label><span>Your name</span><input required value={form.name} onChange={(event) => update('name', event.target.value)} /></label><label><span>Email address</span><input required type="email" value={form.email} onChange={(event) => update('email', event.target.value)} /></label><label><span>Phone number</span><input required type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} /></label><label><span>What do you need?</span><select required value={form.service} onChange={(event) => update('service', event.target.value)}><option value="">Choose a service</option><option>Website</option><option>AI agent</option><option>AI-powered product</option><option>Creative technology</option><option>Something else</option></select></label><label className="contact-form__message"><span>Briefly tell me about it</span><textarea rows="4" value={form.message} onChange={(event) => update('message', event.target.value)} /></label><button className="admin-submit" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send enquiry'} <span>↗</span></button>{status && <p className="admin-notice">{status}</p>}</form></section>
+  return <section className="contact-section" id="contact"><div className="contact-section__heading"><p className="section-label">Contact Dhanunjay <span>· 05</span></p><h2>Tell me what<br /><em>you&apos;re building.</em></h2></div><form className="contact-form" onSubmit={submit}><label><span>Your name</span><input required value={form.name} onChange={(event) => update('name', event.target.value)} /></label><label><span>Email address</span><input required type="email" value={form.email} onChange={(event) => update('email', event.target.value)} /></label><label><span>Phone number</span><input required type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} /></label><label><span>What do you need?</span><select required value={form.service} onChange={(event) => update('service', event.target.value)}><option value="">Choose a service</option><option>Website</option><option>AI agent</option><option>AI-powered product</option><option>Creative technology</option><option>Something else</option></select></label><label className="contact-form__message"><span>Briefly tell me about it</span><textarea rows="4" value={form.message} onChange={(event) => update('message', event.target.value)} /></label><button className="admin-submit" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send enquiry'} <span>↗</span></button>{status && <p className="admin-notice">{status}</p>}</form></section>
 }
 
 function MyWork({ mode, onToggle, work }) {
-  return <main className={`work-page page-theme--${mode}`}><PageHeader mode={mode} onToggle={onToggle} /><a className="certificates-back certificates-back--floating" href="#top"><span>←</span> Back to portfolio</a><section className="work-page__hero"><VisualField mode={mode} /><p className="section-label">Things I&apos;ve shipped <span>— 06</span></p><div className="work-page__content"><h1>My <em>work.</em></h1><p>Experiments, products, and useful things made from a mix of code and curiosity.</p></div></section><section className="work-page__list">{work.map((item, index) => <article className="work-item" key={item.id}><div className="work-item__number">{String(index + 1).padStart(2, '0')}</div><div><p className="project__type">{item.status || 'Selected build'}</p><h2>{item.title}</h2><p>{item.description}</p></div><div className="work-item__links">{item.github_url && <a href={item.github_url} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>}{item.live_url && <a href={item.live_url} target="_blank" rel="noreferrer">Open project <span>↗</span></a>}</div></article>)}</section><ContactForm /></main>
+  return <main className={`work-page page-theme--${mode}`}><PageHeader mode={mode} onToggle={onToggle} /><a className="certificates-back certificates-back--floating" href="#top"><span>←</span> Back to portfolio</a><section className="work-page__hero"><VisualField mode={mode} /><p className="section-label">Things I&apos;ve shipped <span>· 06</span></p><div className="work-page__content"><h1>My <em>work.</em></h1><p>Experiments and products, made from code and curiosity.</p></div></section><section className="work-page__list">{work.map((item, index) => <article className="work-item" key={item.id}><div className="work-item__number">{String(index + 1).padStart(2, '0')}</div><div><p className="project__type">{item.status || 'Selected build'}</p><h2>{item.title}</h2><p>{item.description}</p></div><div className="work-item__links">{item.github_url && <a href={item.github_url} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>}{item.live_url && <a href={item.live_url} target="_blank" rel="noreferrer">Open project <span>↗</span></a>}</div></article>)}</section><ContactForm /></main>
 }
 
 function AdminField({ label, value, onChange, multiline = false }) {
@@ -483,7 +411,7 @@ function SocialLinks() {
 }
 
 function AboutModal({ onClose }) {
-  return <div className="modal" onClick={onClose}><div className="modal__panel" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={onClose} aria-label="Close">×</button><h2>About<em>.</em></h2><img className="modal__photo" src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><p><strong>Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</strong></p><p>I&apos;m a 2nd-year Computer Science student at Andhra University College of Engineering, exploring the space where AI, product thinking, and expressive interfaces meet.</p><p>I like shipping things that feel as good to use as they are clever under the hood.</p><p><strong>B.Tech CSE · Andhra University · CGPA 8.44 · 2nd year</strong></p></div></div>
+  return <div className="modal" onClick={onClose}><div className="modal__panel" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={onClose} aria-label="Close">×</button><h2>About<em>.</em></h2><img className="modal__photo" src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><p><strong>Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</strong></p><p>2nd-year CSE student at Andhra University, exploring AI, product thinking, and expressive interfaces.</p><p><strong>B.Tech CSE · Andhra University · CGPA 8.44 · 2nd year</strong></p><a className="modal__email" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">View my CV ↗</a></div></div>
 }
 
 function ContactModal({ onClose }) {
@@ -540,13 +468,13 @@ function WorkCarousel({ work, onFocus, onOpen }) {
     window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' })
   }
   if (reduced) {
-    return <section className="work-stacked" id="work" aria-label="My work"><p className="section-label">Selected work <span>— {String(count).padStart(2, '0')}</span></p><h2>My work.</h2>{work.map((item, index) => <article className="work-stacked__card" key={item.id}><span className="work-stacked__number">{String(index + 1).padStart(2, '0')}</span><p className="project__type">{item.status || 'Selected build'}</p><h3>{item.title}</h3><p>{item.description}</p><button type="button" onClick={() => onOpen(item)}>Open project <span>↗</span></button></article>)}</section>
+    return <section className="work-stacked" id="work" aria-label="My work"><p className="section-label">Selected work <span>· {String(count).padStart(2, '0')}</span></p><h2>My work.</h2>{work.map((item, index) => <article className="work-stacked__card" key={item.id}><span className="work-stacked__number">{String(index + 1).padStart(2, '0')}</span><p className="project__type">{item.status || 'Selected build'}</p><h3>{item.title}</h3><p>{item.description}</p><button type="button" onClick={() => onOpen(item)}>Open project <span>↗</span></button></article>)}</section>
   }
   const span = progress * (count - 1)
   return (
     <section className="work-carousel" id="work" ref={sectionRef} style={{ height: `${count * 120}vh` }} aria-label="My work">
       <div className="work-carousel__sticky">
-        <p className="section-label">Selected work <span>— {String(count).padStart(2, '0')}</span></p>
+        <p className="section-label">Selected work <span>· {String(count).padStart(2, '0')}</span></p>
         <div className="work-carousel__stage">
           {work.map((item, index) => {
             const offset = index - span
@@ -562,7 +490,7 @@ function WorkCarousel({ work, onFocus, onOpen }) {
             </article>
           })}
         </div>
-        <div className="work-carousel__list" aria-label="Project list">{work.map((item, index) => Math.abs(index - focused) > 2 ? null : <button key={item.id} type="button" className={index === focused ? 'is-focused' : ''} onClick={() => scrollToProject(index)}><span className="work-list__type">{item.status || 'Selected build'}</span><span className="work-list__title">{String(index + 1).padStart(2, '0')} {item.title}</span><span className="work-list__colors">{(palettes[item.id] || []).map((color) => <i key={color} style={{ background: color }} />)}</span><span className="work-list__desc">{item.description}</span><span className="work-list__sep">—</span></button>)}</div>
+        <div className="work-carousel__list" aria-label="Project list">{work.map((item, index) => Math.abs(index - focused) > 2 ? null : <button key={item.id} type="button" className={index === focused ? 'is-focused' : ''} onClick={() => scrollToProject(index)}><span className="work-list__type">{item.status || 'Selected build'}</span><span className="work-list__title">{String(index + 1).padStart(2, '0')} {item.title}</span><span className="work-list__colors">{(palettes[item.id] || []).map((color) => <i key={color} style={{ background: color }} />)}</span><span className="work-list__desc">{item.description}</span><span className="work-list__sep">·</span></button>)}</div>
         <div className={numBlur ? "work-number work-number--blur" : "work-number"} aria-hidden="true">{String(focused + 1).padStart(2, "0")}<span className="work-number__total">/{String(count).padStart(2, "0")}</span></div>
       </div>
     </section>
@@ -576,7 +504,7 @@ function WorkDetail({ item, onBack }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onBack])
   const detail = projectDetails[item.id]
-  return <div className="work-detail" role="dialog" aria-label={`${item.title} details`}><button className="work-detail__back" type="button" onClick={onBack}>← Back to work</button><h2 className="work-detail__title">{item.title}</h2><div className="work-detail__grid"><aside className="work-detail__meta"><p><span>About</span>{item.description}</p><p><span>Role / Type</span>{item.status || 'Selected build'}</p><p><span>Links</span>{item.github_url ? <a href={item.github_url} target="_blank" rel="noreferrer">GitHub ↗</a> : '—'}{item.live_url ? <a href={item.live_url} target="_blank" rel="noreferrer">Visit site ↗</a> : ''}</p></aside><div className="work-detail__main">{item.image_url ? <img src={item.image_url} alt={item.title} /> : <div className="work-card__placeholder work-card__placeholder--large" aria-hidden="true">{item.title}</div>}<p>{item.description}</p><div className="work-card__links">{item.github_url && <a href={item.github_url} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>}{item.live_url && <a href={item.live_url} target="_blank" rel="noreferrer">Visit site <span>↗</span></a>}</div>
+  return <div className="work-detail" role="dialog" aria-label={`${item.title} details`}><button className="work-detail__back" type="button" onClick={onBack}>← Back to work</button><h2 className="work-detail__title">{item.title}</h2><div className="work-detail__grid"><aside className="work-detail__meta"><p><span>About</span>{item.description}</p><p><span>Role / Type</span>{item.status || 'Selected build'}</p><p><span>Links</span>{item.github_url ? <a href={item.github_url} target="_blank" rel="noreferrer">GitHub ↗</a> : ''}{item.live_url ? <a href={item.live_url} target="_blank" rel="noreferrer">Visit site ↗</a> : ''}</p></aside><div className="work-detail__main">{item.image_url ? <img src={item.image_url} alt={item.title} /> : <div className="work-card__placeholder work-card__placeholder--large" aria-hidden="true">{item.title}</div>}<p>{item.description}</p><div className="work-card__links">{item.github_url && <a href={item.github_url} target="_blank" rel="noreferrer">GitHub <span>↗</span></a>}{item.live_url && <a href={item.live_url} target="_blank" rel="noreferrer">Visit site <span>↗</span></a>}</div>
   {detail && <div className="work-detail__sections">
     <section><h3>What is it?</h3><p>{detail.what}</p></section>
     <section><h3>Why did I do it?</h3><p>{detail.why}</p></section>
@@ -601,7 +529,7 @@ function HomeCertificates({ certificateCopy }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [selected])
-  return <section className="home-certificates" id="home-certificates"><p className="section-label">Selected certificates <span>— {String(certificateCopy.length).padStart(2, '0')}</span></p><h2>Certificates.</h2><div className="home-certificates__grid">{certificateCopy.map((cert, index) => <article key={cert.id || cert.title} className="home-certificate" onClick={() => openCert(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') openCert(index) }}><img src={cert.image} alt={cert.alt || cert.title} /><p>{cert.title}</p></article>)}</div>{opening && <div className="detail-transition" aria-hidden="true"><span>OPENING CERTIFICATE</span></div>}{selected !== null && <div className="modal" onClick={() => setSelected(null)}><div className="modal__panel modal__panel--certificate" onClick={(e) => e.stopPropagation()}><button className="modal__close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><h2>{certificateCopy[selected].title}</h2><img src={certificateCopy[selected].image} alt={certificateCopy[selected].alt || certificateCopy[selected].title} /></div></div>}</section>
+  return <section className="home-certificates" id="home-certificates"><p className="section-label">Selected certificates <span>· {String(certificateCopy.length).padStart(2, '0')}</span></p><h2>Certificates.</h2><div className="home-certificates__grid">{certificateCopy.map((cert, index) => <article key={cert.id || cert.title} className="home-certificate" onClick={() => openCert(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') openCert(index) }}><img src={cert.image} alt={cert.alt || cert.title} /><p>{cert.title}</p></article>)}</div>{opening && <div className="detail-transition" aria-hidden="true"><span>OPENING CERTIFICATE</span></div>}{selected !== null && <div className="modal" onClick={() => setSelected(null)}><div className="modal__panel modal__panel--certificate" onClick={(e) => e.stopPropagation()}><button className="modal__close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><h2>{certificateCopy[selected].title}</h2><img src={certificateCopy[selected].image} alt={certificateCopy[selected].alt || certificateCopy[selected].title} /></div></div>}</section>
 }
 
 function HomeJourney({ journey }) {
@@ -612,7 +540,7 @@ function HomeJourney({ journey }) {
     { title: journey.iitTitle, subtitle: journey.iitSubtitle, text: journey.iitText, image: journey.iitImage, alt: 'Indian Institute of Technology Madras campus sign', link: ['Visit IIT Madras BS program', 'https://study.iitm.ac.in/ds/'] },
   , ...(journey.extraStages || []).map((stage) => ({ title: stage.title, subtitle: stage.subtitle, text: stage.text, image: stage.image, alt: stage.alt || stage.title, link: null }))
   ]
-  return <section className="home-journey" id="home-journey"><p className="section-label">Where I studied <span>— 04</span></p><h2>My journey.</h2><p className="home-journey__intro">{journey.intro}</p><div className="home-journey__timeline">{stages.map((stage, index) => <article key={stage.title} className="home-journey__step"><span className="home-journey__number">{String(index + 1).padStart(2, '0')}</span><div><h3>{stage.title} <em>{stage.subtitle}</em></h3><p>{stage.text}</p>{stage.link && <a href={stage.link[1]} target="_blank" rel="noreferrer">{stage.link[0]} <span>↗</span></a>}</div>{stage.image && <img src={stage.image} alt={stage.alt} />}</article>)}</div></section>
+  return <section className="home-journey" id="home-journey"><p className="section-label">Where I studied <span>· 04</span></p><h2>My journey.</h2><p className="home-journey__intro">{journey.intro}</p><div className="home-journey__timeline">{stages.map((stage, index) => <article key={stage.title} className="home-journey__step"><span className="home-journey__number">{String(index + 1).padStart(2, '0')}</span><div><h3>{stage.title} <em>{stage.subtitle}</em></h3><p>{stage.text}</p>{stage.link && <a href={stage.link[1]} target="_blank" rel="noreferrer">{stage.link[0]} <span>↗</span></a>}</div>{stage.image && <img src={stage.image} alt={stage.alt} />}</article>)}</div></section>
 }
 
 function App() {
@@ -717,7 +645,7 @@ function App() {
 
   return (
     <>
-      {isLoading && <div className="start-loader" aria-hidden="true"><img className="start-loader__person" src={pushingCartoon} alt="" /><div className="start-loader__panel" /></div>}
+      {isLoading && <div className="start-loader" aria-hidden="true"><img className="start-loader__person" src={profilePhoto} alt="Dhanunjay" /><div className="start-loader__panel" /></div>}
       {detailTransition && <div className="detail-transition" aria-hidden="true"><span>{transitionText}</span></div>}
       {selectedWork && <WorkDetail item={selectedWork} onBack={closeWork} />}
 
@@ -725,7 +653,7 @@ function App() {
       {showMeta && work[focusedWork] && <div className="huyml-meta" aria-hidden="true"><p><span>Role / Type</span>{work[focusedWork].status || 'Selected build'}</p><p><span>Project</span>{work[focusedWork].title}</p><p>{work[focusedWork].github_url && <a href={work[focusedWork].github_url} target="_blank" rel="noreferrer">GitHub ↗</a>} {work[focusedWork].live_url && <a href={work[focusedWork].live_url} target="_blank" rel="noreferrer">Open project ↗</a>}</p></div>}
 
       <main className={`portfolio huyml-home page-theme--${mode} ${isLoading ? 'portfolio--waiting' : ''}`}>
-        <ThreadCursor /><PetWidget />
+        <PetWidget />
         <header className="site-header">
                     <LogoCube />
           <nav className={menuOpen ? 'nav nav--open' : 'nav'} aria-label="Main navigation">
@@ -734,15 +662,14 @@ function App() {
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('certificates')}>Certificates</button>
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('journey')}>Journey</button>
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('contact')}>Contact</button>
-            <a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a>
           </nav>
           <div className="header-tools"><ISTClock /><SocialLinks /><AdminIcon /></div>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation"><span /><span /><span /></button>
         </header>
 
         <section className="hero hero--huyml" id="top">
-          <figure className="hero__top-photo"><img src={heroTopPhoto} alt="Dhanunjay Reddy in a group photo" /><figcaption>A memorable photo with Sid Ahmed and my best friend — had a good time</figcaption></figure>
-          <div className="hero__heading"><p className="eyebrow">Hello, I&apos;m</p><h1>DHANUNJAY<br />REDDY</h1><p className="hero__role">AI &amp; product builder · 2nd-year B.Tech CSE, Andhra University · IIT Madras BS</p><p className="hero__intro">Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences. I&apos;m exploring the space where AI, product thinking, and expressive interfaces meet, and I like shipping things that feel as good to use as they are clever under the hood.</p><div className="hero__actions"><button type="button" onClick={() => scrollToId('work')}>View My Work ↓</button><button type="button" onClick={() => { setShowContact(true) }}>Contact ↗</button></div></div>
+          <figure className="hero__top-photo"><img src={heroTopPhoto} alt="Dhanunjay Reddy in a group photo" /><figcaption>A memorable photo with Sid Ahmed and my best friend. Had a good time</figcaption></figure>
+          <div className="hero__heading"><p className="eyebrow">Hello, I&apos;m</p><h1>DHANUNJAY<br />REDDY</h1><p className="hero__role">AI &amp; product builder · 2nd-year B.Tech CSE, Andhra University · IIT Madras BS</p><p className="hero__intro">Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</p><div className="hero__actions"><button type="button" onClick={() => scrollToId('work')}>View My Work ↓</button></div></div>
           <figure className="hero__portrait"><img src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><figcaption>creative technologist · visakhapatnam, india</figcaption></figure>
           <div className="hero__aside">B.Tech CSE (Core)<br />Andhra University / 2029<br /><span>CGPA 8.44 · 2nd year</span></div>
           <section className="skills-strip skills-strip--hero" aria-label="Skills"><p className="section-label">What I work with</p><div className="skills-strip__list">{skills.map(([category, items], skillIndex) => <div className="glass-card" key={category}><span className="glass-card__number">{String(skillIndex + 1).padStart(2, '0')}</span><img className="glass-card__photo" src={[skillProgramming, skillWeb, skillAi, skillProduct][skillIndex]} alt={category} loading="lazy" /><div><h3>{category}</h3><p>{items}</p></div></div>)}</div></section>
@@ -757,7 +684,7 @@ function App() {
 
         <ContactForm />
 
-        <footer className="footer" id="contact"><div className="footer__top"><span>Let&apos;s build the next thing.</span><span>© 2026 Dhanunjay Reddy</span></div><h2>Have an idea?<br /><em>Let&apos;s make it <span>real.</span></em></h2><a className="footer__email" href="mailto:dhanunjay905@gmail.com">dhanunjay905@gmail.com <span>↗</span></a><div className="footer__socials"><SocialLinks /></div><div className="footer__bottom"><span>Java / Python / AI / Product</span><span>Made with curiosity + care</span></div></footer>
+        <footer className="footer" id="contact"><div className="footer__top"><span>Let&apos;s build the next thing.</span><span>© 2026 Dhanunjay Reddy</span></div><h2>Have an idea?<br /><em>Let&apos;s make it <span>real.</span></em></h2><a className="footer__email" href="mailto:dhanunjay905@gmail.com">dhanunjay905@gmail.com <span>↗</span></a><div className="footer__socials"><SocialLinks /><a href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a></div><div className="footer__bottom"><span>Java / Python / AI / Product</span><span>Made with curiosity + care</span></div></footer>
         {showAbout && <AboutModal onClose={() => setShowAbout(false)} />}
         {showContact && <ContactModal onClose={() => setShowContact(false)} />}
       </main>

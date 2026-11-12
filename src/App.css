@@ -577,7 +577,7 @@ h1, h2 { font-family: 'Archivo', sans-serif; }
   .work-card { width: min(560px, 92vw); padding: 20px; }
 }
 
-/* Mobile order fix: heading, photo, degree, skills, scroll — not skills before photo. */
+/* Mobile order fix: heading, photo, degree, skills, scroll, not skills before photo. */
 @media (max-width: 768px) {
   .huyml-home .hero--huyml .skills-strip--hero { order: 3; }
   .huyml-home .hero--huyml .scroll-cue { order: 4; }
@@ -597,7 +597,7 @@ h1, h2 { font-family: 'Archivo', sans-serif; }
   @keyframes topPhotoPushMobile { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: translateX(0); } }
 }
 
-/* Mobile menu: links white, because menu panel is dark — black on black was unreadable in your screenshot. */
+/* Mobile menu: links white, because menu panel is dark, black on black was unreadable in your screenshot. */
 @media (max-width: 900px) {
   .huyml-home .nav a, .huyml-home .nav__link-button { color: #fff; }
   .huyml-home .nav { background: #181818; }
@@ -666,7 +666,7 @@ h1, h2 { font-family: 'Archivo', sans-serif; }
   .huyml-home .social-links a { color: #ccc; }
   .huyml-home .admin-icon { color: #ccc; }
 }
-/* CORRECTION: Sid Ahmed photo on mobile — cross in diagonally at opening, and cover the entire width, full-bleed, caption white over it. */
+/* CORRECTION: Sid Ahmed photo on mobile, cross in diagonally at opening, and cover the entire width, full-bleed, caption white over it. */
 @keyframes topPhotoCross { from { opacity: 0; transform: translate(-140px, 80px) rotate(-9deg); } to { opacity: 1; transform: translate(0, 0) rotate(0deg); } }
 @media (max-width: 768px) {
   .hero__top-photo { width: calc(100% + 40px); max-width: none; margin-left: -20px; margin-right: -20px; margin-bottom: 20px; animation: topPhotoCross 0.9s ease-out both; }
@@ -936,3 +936,98 @@ body:has(.admin-page) { background: #000; }
 .work-number { color: #000; mix-blend-mode: normal; }
 .work-number--blur .work-number__strip, .work-number--blur .work-number__total { filter: blur(8px); }
 .work-number__strip, .work-number__total { transition: filter 0.4s ease; }
+
+/* ================= POLISH 2026-11-12: 14-rule checklist =================
+   Font pair: Archivo (headings) + Inter (body), already the only two fonts.
+   Two brand colors: ink #1D1D1F + red #FF4949. Neutrals: #FFFFFF, #F5F5F7, #E5E5EA, #3A3A3C.
+   No testimonials section exists anywhere on this site (checked), so nothing to remove.
+   The dark header on home stays dark (white links on it are correct); only text on
+   light backgrounds is darkened here. The admin portal stays dark: it is a private tool. */
+
+/* --- light sub-pages (certificates, journey, work, contact), like home --- */
+.certificates-page, .journey-page, .work-page, .contact-page {
+  --bg: #FFFFFF; --bg2: #F5F5F7; --line: #E5E5EA; --text: #1D1D1F; --muted: #3A3A3C;
+}
+.contact-page { background: #FFFFFF; color: #1D1D1F; min-height: 100vh; padding-top: 110px; }
+.contact-page .contact-section { padding-top: 48px; padding-bottom: 120px; }
+
+/* --- more white space --- */
+.huyml-home .hero--huyml { padding-bottom: 120px; }
+.home-certificates, .home-journey { padding-top: 120px; padding-bottom: 64px; }
+.huyml-home .contact-section { padding-top: 120px; padding-bottom: 120px; }
+.huyml-home .footer { padding-top: 120px; }
+.certificate-list { padding-bottom: 120px; }
+.journey-timeline { padding-bottom: 120px; }
+.work-page__list { padding-bottom: 120px; }
+.certificates-hero, .journey-hero, .work-page__hero { padding-bottom: 64px; }
+
+/* --- bigger headlines --- */
+.huyml-home .hero--huyml .hero__heading h1 { font-size: clamp(64px, 10vw, 160px); }
+.home-certificates h2, .home-journey h2 { font-size: clamp(48px, 7vw, 96px); }
+.certificates-hero__content h1, .journey-hero__content h1, .work-page__content h1 { font-size: clamp(48px, 8vw, 112px); }
+.contact-section__heading h2 { font-size: clamp(40px, 6vw, 80px); }
+.footer h2 { font-size: clamp(48px, 8vw, 112px); }
+.work-card h3 { font-size: clamp(30px, 4.5vw, 52px); }
+.work-detail__title { font-size: clamp(48px, 8vw, 112px); }
+.journey-step__copy h2 { font-size: 36px; }
+.work-item h2 { font-size: 32px; }
+
+/* --- grid: one rail column, 104px left on desktop, like the other home sections --- */
+@media (min-width: 901px) {
+  .huyml-home .hero--huyml, .huyml-home .contact-section, .huyml-home .footer { padding-left: 104px; }
+}
+
+/* --- one button style, everywhere (solid ink, white text, square corners) --- */
+.admin-submit, .admin-save, .admin-add, .admin-logout,
+.huyml-home .hero__actions button, .work-stacked__card button, .work-detail__back {
+  background: #1D1D1F; color: #FFFFFF; border: none; border-radius: 0;
+  font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 15px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 16px 28px; cursor: pointer; text-decoration: none;
+  display: inline-block; line-height: 1.2;
+}
+.admin-submit:hover, .admin-save:hover, .admin-add:hover, .admin-logout:hover,
+.huyml-home .hero__actions button:hover, .work-stacked__card button:hover, .work-detail__back:hover {
+  background: #FF4949; color: #FFFFFF;
+}
+.pet-form__back { color: #1D1D1F; border-bottom: 1px solid #1D1D1F; padding-bottom: 2px; }
+.footer__socials > a { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #3A3A3C; }
+.footer__socials > a:hover { color: #FF4949; }
+
+/* --- darker text, not gray (light backgrounds only) --- */
+.huyml-home .section-label, .huyml-home .scroll-cue, .huyml-home .hero__aside,
+.huyml-home .hero__role, .huyml-home .hero__portrait figcaption,
+.huyml-meta, .work-list__type,
+.huyml-home .contact-form label span, .huyml-home .admin-notice,
+.huyml-home .footer__top, .huyml-home .footer__bottom,
+.huyml-home .modal__close { color: #3A3A3C; }
+.huyml-home .hero__intro, .skills-strip__list p, .work-card p,
+.home-journey__intro, .work-detail__meta p span,
+.work-detail__sections p, .work-detail__sections ul,
+.huyml-home .modal__panel p, .pet-form__note { color: #1D1D1F; }
+.work-carousel__list button { color: #6E6E73; }
+.work-carousel__list button.is-focused { color: #1D1D1F; }
+/* one red only: the second red (#c00) goes away */
+.admin-remove { color: #FF4949; border-color: #E5E5EA; }
+.admin-remove:hover { border-color: #FF4949; }
+
+/* --- premium mobile --- */
+html, body { overflow-x: clip; }
+@media (max-width: 900px) {
+  .hero, .intro, .skills, .work, .education, .contact-section, .footer,
+  .certificates-hero, .certificate-list, .certificates-footer,
+  .journey-hero, .journey-timeline, .work-page__hero, .work-page__list,
+  .admin-login, .admin-shell { padding-left: 24px; padding-right: 24px; }
+  .home-certificates, .home-journey { padding: 72px 24px 48px; }
+  .huyml-home .contact-section { padding-top: 72px; padding-bottom: 72px; }
+  .huyml-home .footer { padding-top: 72px; }
+  .huyml-home .hero--huyml { padding-top: 120px; padding-bottom: 72px; }
+  .huyml-home .hero--huyml .hero__heading h1 { font-size: clamp(48px, 13vw, 72px); }
+  .nav__link-button, .nav a { font-size: 16px; padding: 12px 0; }
+  .huyml-home .hero__actions button, .admin-submit { width: 100%; text-align: center; }
+  .work-card { padding: 20px; }
+  .modal__panel { padding: 24px 20px; }
+  .footer h2 { font-size: clamp(40px, 11vw, 64px); }
+  .work-detail { padding: 90px 24px 64px; }
+  .certificate-list, .journey-timeline, .work-page__list { padding-bottom: 72px; }
+}
