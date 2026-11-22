@@ -835,6 +835,8 @@ h1, h2 { font-family: 'Archivo', sans-serif; }
 /* FIX 2026-10-27: Y must NOT be cut, like my screenshot. Photo pushed up to 29% moved it up into DHANUNJAY line, covering Y. Move photo back down to Reddy level, name stays on top, name slightly smaller so it fits viewport. */
 .hero__top-photo { top: 42%; z-index: 1; }
 .huyml-home .hero--huyml .hero__heading h1 { position: relative; z-index: 2; font-size: clamp(56px, 9vw, 132px); }
+/* FIX 2026-11-22: same Y cut, but by the loader this time. The start-loader black panel slides across the hero for the first 2 seconds and covers the Y. While loading only, the name sits above the panel (loader is 900, thread cursor is 999). After 2s the waiting class is gone and the name is back at z-index 2, so modals and project pages are not affected. */
+.portfolio--waiting.huyml-home .hero--huyml .hero__heading h1 { z-index: 950; }
 .huyml-home .hero--huyml { overflow-x: clip; }
 /* Loader mark removed: no DHANUNJAY text at bottom left during loader. */
 .start-loader__mark { display: none !important; }
