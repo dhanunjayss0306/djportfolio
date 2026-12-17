@@ -20,6 +20,7 @@ import workGlobaltap from './assets/work-globaltap.jpg'
 import logoDj from './assets/logo-dj.jpg'
 import logoDjTransparent from './assets/logo-dj-transparent.png'
 import { projectDetails } from './projectDetails.js'
+import SkillsMarquee from './components/SkillsMarquee.jsx'
 import quizCertificate from './assets/WhatsApp Image 2026-08-06 at 19.13.23.jpeg'
 import googleCertificate from './assets/Screenshot 2026-09-06 220049.png'
 import hackapCertificate from './assets/WhatsApp Image 2026-09-06 at 22.15.57.jpeg'
@@ -675,6 +676,8 @@ function App() {
           <section className="skills-strip skills-strip--hero" aria-label="Skills"><p className="section-label">What I work with</p><div className="skills-strip__list">{skills.map(([category, items], skillIndex) => <div className="glass-card" key={category}><span className="glass-card__number">{String(skillIndex + 1).padStart(2, '0')}</span><img className="glass-card__photo" src={[skillProgramming, skillWeb, skillAi, skillProduct][skillIndex]} alt={category} loading="lazy" /><div><h3>{category}</h3><p>{items}</p></div></div>)}</div></section>
           <a className="scroll-cue" href="#work" onClick={(e) => { e.preventDefault(); scrollToId('work') }}><span>Scroll to explore</span><b>↓</b></a>
         </section>
+
+        <SkillsMarquee />
 
         <WorkCarousel work={work} onFocus={setFocusedWork} onOpen={openWork} />
 
