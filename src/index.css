@@ -23,39 +23,3 @@
 /* Logo marquee strip under the hero. */
 .logo-marquee { background: #ffffff; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; padding: 22px 0; overflow: hidden; }
 .logo-marquee img { display: block; }
-
-/* Circular rotating logo ring, like IPL boundary ad boards going around. */
-.logo-ring-section { background: #ffffff; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; padding: 36px 0; overflow: hidden; }
-.logo-ring { --ring-r: 205px; position: relative; width: calc(var(--ring-r) * 2 + 120px); height: calc(var(--ring-r) * 2 + 120px); margin: 0 auto; }
-.logo-ring__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #1d1d1f; pointer-events: none; }
-.logo-ring__center strong { font-family: 'Archivo', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.01em; }
-.logo-ring__center span { font-size: 15px; color: #0071e3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
-.logo-ring__orbit { position: absolute; inset: 0; animation: logoRingSpin 46s linear infinite; }
-.logo-ring-section:hover .logo-ring__orbit,
-.logo-ring-section:hover .logo-ring__chip { animation-play-state: paused; }
-.logo-ring__item { position: absolute; top: 50%; left: 50%; width: 0; height: 0; }
-.logo-ring__chip { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 5px; width: 78px; padding: 9px 2px 7px; background: #ffffff; border: 1px solid #e5e5e5; border-radius: 14px; animation: logoRingSpinReverse 46s linear infinite; }
-.logo-ring__chip img { display: block; }
-.logo-ring__chip span { font-size: 11px; font-weight: 600; color: #1d1d1f; white-space: nowrap; }
-@keyframes logoRingSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-@keyframes logoRingSpinReverse { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
-@media (max-width: 640px) {
-  .logo-ring { --ring-r: 138px; }
-  .logo-ring__chip { width: 56px; padding: 6px 1px 5px; }
-  .logo-ring__chip img { width: 24px; height: 24px; }
-  .logo-ring__chip span { font-size: 9px; }
-  .logo-ring__center strong { font-size: 22px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .logo-ring__orbit, .logo-ring__chip { animation: none; }
-}
-
-/* One font pair only: Archivo (headings) + Inter (body). */
-:root { font-family: 'Inter', system-ui, sans-serif; color: #1D1D1F; background: #f5f5f5; color-scheme: light; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: #f5f5f5; color: #1D1D1F; }
-#root { min-height: 100vh; background: #f5f5f5; }
-a { color: inherit; text-decoration: none; }
-a:hover { color: #ff4949; }
-button { font: inherit; }
