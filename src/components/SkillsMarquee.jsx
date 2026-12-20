@@ -44,7 +44,11 @@ function LogoChip({ label, logo }) {
 
 export default function SkillsMarquee() {
   return (
-    <section className="logo-marquee" aria-label="Tools I build with">
+    <section className="logo-marquee" id="skills" aria-label="Skills and tools I build with">
+      <div className="fp-skills-title-wrap">
+        <p className="section-label">What I work with</p>
+        <h2>Skills.</h2>
+      </div>
       <Marquee pauseOnHover speed="normal" className="[--gap:0.5rem]">
         {tools.map(([label, logo]) => (
           <LogoChip key={label} label={label} logo={logo} />

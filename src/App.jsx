@@ -21,6 +21,7 @@ import logoDj from './assets/logo-dj.jpg'
 import logoDjTransparent from './assets/logo-dj-transparent.png'
 import { projectDetails } from './projectDetails.js'
 import SkillsMarquee from './components/SkillsMarquee.jsx'
+import FountainPenOverlay from './components/FountainPenOverlay.jsx'
 import quizCertificate from './assets/WhatsApp Image 2026-08-06 at 19.13.23.jpeg'
 import googleCertificate from './assets/Screenshot 2026-09-06 220049.png'
 import hackapCertificate from './assets/WhatsApp Image 2026-09-06 at 22.15.57.jpeg'
@@ -154,35 +155,6 @@ function PetWidget() {
 
 function PageHeader() {
   return <><header className="site-header"><LogoCube /><div className="header-tools"><a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a><SocialLinks /><AdminIcon /></div></header><PetWidget /></>
-}
-
-function Certificates({ mode, onToggle, certificateCopy }) {
-  return (
-    <main className={`certificates-page page-theme--${mode}`}>
-      <PageHeader mode={mode} onToggle={onToggle} />
-      <a className="certificates-back certificates-back--floating" href="#top"><span>←</span> Back to portfolio</a>
-
-      <section className="certificates-hero">
-        <VisualField mode={mode} />
-        <p className="section-label">A record of the journey <span>· 05</span></p>
-        <div className="certificates-hero__content">
-          <h1>My <em>certificates.</em></h1>
-          <p>A few achievements, certificates, and moments worth remembering.</p>
-        </div>
-      </section>
-
-      <section className="certificate-list" aria-label="Certificates and achievements">
-        {certificateCopy.map(({ title, image, alt }, index) => (
-          <article className={`certificate-card ${index % 2 ? 'certificate-card--blue' : ''}`} key={title}>
-            <div className="certificate-card__meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{title}</span></div>
-            <img src={image} alt={alt} />
-          </article>
-        ))}
-      </section>
-
-      <footer className="certificates-footer"><span>More milestones ahead.</span><a href="#top">Return home <span>↗</span></a></footer>
-    </main>
-  )
 }
 
 function Journey({ mode, onToggle, journey }) {
@@ -418,8 +390,97 @@ function SocialLinks() {
   return <div className="social-links">{SOCIAL_LINKS.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label} <span>↗</span></a>)}</div>
 }
 
+const FEATURED_WORK_IDS = new Set([
+  'qubittouch-studio',
+  'smartride',
+  'aupro',
+  'virun',
+  'sapss',
+  'suren-pastries',
+])
+
+const KEY_MILESTONES = [
+  {
+    id: 'samartha-internship',
+    num: '01',
+    title: 'SAMARTHA Internship Selected',
+    dateContext: '20 Dec 2026 to 30 Apr 2027 · Virtual · Team Phoenix',
+    project: 'Virun — AI travel assistant',
+    description:
+      'P V N Dhanunjay Reddy, 2nd-year B.Tech CSE (AI & ML), Andhra University College of Engineering, CGPA 8.56, also pursuing IIT Madras BS online. Selected for the SAMARTHA internship at Nyeras on hackathon performance and merit. Virun covers itinerary planning, route planning, and tourist/guide profiles.',
+    role: 'Team Phoenix · Product & AI builder',
+    result: 'Selected for SAMARTHA Virtual Internship at Nyeras',
+    links: [
+      { label: 'GitHub Repo', href: 'https://github.com/KinGMssN/virun' },
+      { label: 'Pitch Repo', href: 'https://github.com/dhanunjayss0306/virun' },
+    ],
+    statusOnly: null,
+  },
+  {
+    id: 'vishwakarma-stage-3',
+    num: '02',
+    title: 'Vishwakarma Awards 2026-27 Stage 3',
+    dateContext: 'Sustainable Cities · Application ID VK26-IITH-SC-0531',
+    project: 'SAPSS — Smart and Automated Public Sanitation System',
+    description:
+      'ESP32 automated public toilet cleaning with proximity and door sensors, solenoid flush, and safety fail-safes. Mentored by Pavan Kumar Nalluri with teammates Mohith Sai Satyanarayana and Bhavana Burli. Built as a Stage 3 prototype-development submission.',
+    role: 'Team SAPS Lead',
+    result: 'Qualified for Stage 3 (Prototype Development)',
+    links: [],
+    statusOnly: 'Prototype, Stage 3',
+  },
+  {
+    id: 'sih-internal-top-10',
+    num: '03',
+    title: 'Smart India Hackathon Internal Top 10',
+    dateContext: 'Andhra University · Internal SIH',
+    project: 'SasyaSakhi / SoilSaathi AI',
+    description:
+      'Telugu and English farming assistant designed to make soil health reports actionable. Uses rules-based fertiliser guidance for deterministic calculations, while AI explains the calculated values clearly in the farmer’s language.',
+    role: 'Developer & AI product builder',
+    result: 'Top 10 at Andhra University internal SIH · Certificate of Recognition',
+    links: [
+      { label: 'GitHub Repo', href: 'https://github.com/dhanunjayss0306/SasyaSakhi' },
+    ],
+    statusOnly: null,
+  },
+  {
+    id: 'hackap-special-mention',
+    num: '04',
+    title: 'HackAP Hackathon Special Mention',
+    dateContext: 'HackAP Hackathon',
+    project: 'QubitTouch Studio',
+    description:
+      'AI quantum learning and multi-simulator studio powered by IBM Qiskit. Supports Ideal, Noisy, and Shots comparisons on the same circuit, alongside an interactive circuit builder, challenges, and structured learning roadmap.',
+    role: 'Developer & quantum product builder',
+    result: 'Special Mention at HackAP',
+    links: [
+      { label: 'GitHub Repo', href: 'https://github.com/dhanunjayss0306/QubitTouch' },
+    ],
+    statusOnly: null,
+  },
+  {
+    id: 'top-contestant-hackathons',
+    num: '05',
+    title: 'Top Contestant Across Hackathons',
+    dateContext: 'SAMARTHA · Vishwakarma · SIH · HackAP',
+    project: 'SmartRide & shipped builds',
+    description:
+      'Consistently placed as a top contestant across SAMARTHA, Vishwakarma, SIH, HackAP, and other hackathons. SmartRide is a phone-independent GNSS, IMU, ESP32, and 4G road-safety device designed private by default with aggregated hazard reporting. Additional shipped builds include Persona, AuPro, and Do4You.',
+    role: 'Builder & team lead / contributor',
+    result: 'Consistent top contestant across hackathons',
+    links: [
+      { label: 'SmartRide', href: 'https://github.com/dhanunjayss0306/SmartRide' },
+      { label: 'Persona', href: 'https://github.com/dhanunjayss0306/Persona-' },
+      { label: 'AuPro', href: 'https://aupro1.vercel.app' },
+      { label: 'Do4You', href: 'https://github.com/dhanunjayss0306/tournament-app' },
+    ],
+    statusOnly: null,
+  },
+]
+
 function AboutModal({ onClose }) {
-  return <div className="modal" onClick={onClose}><div className="modal__panel" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={onClose} aria-label="Close">×</button><h2>About<em>.</em></h2><img className="modal__photo" src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><p><strong>Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</strong></p><p>2nd-year CSE student at Andhra University, exploring AI, product thinking, and expressive interfaces.</p><p><strong>B.Tech CSE · Andhra University · CGPA 8.44 · 2nd year</strong></p><a className="modal__email" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">View my CV ↗</a></div></div>
+  return <div className="modal" onClick={onClose}><div className="modal__panel" onClick={(event) => event.stopPropagation()}><button className="modal__close" type="button" onClick={onClose} aria-label="Close">×</button><h2>About<em>.</em></h2><img className="modal__photo" src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><p><strong>Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</strong></p><p>2nd-year CSE student at Andhra University, exploring AI, product thinking, and expressive interfaces.</p><p><strong>B.Tech CSE · Andhra University · CGPA 8.56 · 2nd year</strong></p><a className="modal__email" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">View my CV ↗</a></div></div>
 }
 
 function ContactModal({ onClose }) {
@@ -505,6 +566,68 @@ function WorkCarousel({ work, onFocus, onOpen }) {
   )
 }
 
+function LoadMoreWorkBar({ totalCount }) {
+  const openAll = () => {
+    window.location.hash = '#my-work'
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+  return (
+    <div className="fp-load-more-wrap">
+      <button type="button" className="fp-load-more-btn" onClick={openAll}>
+        Load more projects ({totalCount} total) <span>↗</span>
+      </button>
+    </div>
+  )
+}
+
+function KeyMilestones({ items }) {
+  return (
+    <section className="home-milestones" id="milestones" aria-label="Key Milestones and Wins">
+      <p className="section-label">Track record <span>· 05</span></p>
+      <h2>Key Milestones &amp; Wins</h2>
+      <div className="km-grid">
+        {items.map((item) => (
+          <article className="km-card" key={item.id}>
+            <div className="km-card__head">
+              <span className="km-card__num">{item.num}</span>
+              <span className="km-card__date">{item.dateContext}</span>
+            </div>
+            <h3 className="km-card__title">{item.title}</h3>
+            <p className="km-card__meta"><strong>Project:</strong> {item.project}</p>
+            <p className="km-card__desc">{item.description}</p>
+            <dl className="km-card__facts">
+              <div>
+                <dt>My role</dt>
+                <dd>{item.role}</dd>
+              </div>
+              <div>
+                <dt>Result</dt>
+                <dd>{item.result}</dd>
+              </div>
+            </dl>
+            <div className="km-card__actions">
+              {item.links.map((lk) => (
+                <a
+                  key={lk.href}
+                  className="km-btn"
+                  href={lk.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {lk.label} ↗
+                </a>
+              ))}
+              {item.statusOnly && (
+                <span className="km-status-pill">{item.statusOnly}</span>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function WorkDetail({ item, onBack }) {
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onBack() }
@@ -527,19 +650,6 @@ function WorkDetail({ item, onBack }) {
   </div></div></div>
 }
 
-function HomeCertificates({ certificateCopy }) {
-  const [selected, setSelected] = useState(null)
-  const [opening, setOpening] = useState(false)
-  const openCert = (index) => { if (opening) return; setOpening(true); window.setTimeout(() => { setSelected(index); setOpening(false) }, 650) }
-  useEffect(() => {
-    if (selected === null) return
-    const onKey = (e) => { if (e.key === 'Escape') setSelected(null) }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [selected])
-  return <section className="home-certificates" id="home-certificates"><p className="section-label">Selected certificates <span>· {String(certificateCopy.length).padStart(2, '0')}</span></p><h2>Certificates.</h2><div className="home-certificates__grid">{certificateCopy.map((cert, index) => <article key={cert.id || cert.title} className="home-certificate" onClick={() => openCert(index)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') openCert(index) }}><img src={cert.image} alt={cert.alt || cert.title} /><p>{cert.title}</p></article>)}</div>{opening && <div className="detail-transition" aria-hidden="true"><span>OPENING CERTIFICATE</span></div>}{selected !== null && <div className="modal" onClick={() => setSelected(null)}><div className="modal__panel modal__panel--certificate" onClick={(e) => e.stopPropagation()}><button className="modal__close" type="button" onClick={() => setSelected(null)} aria-label="Close">×</button><h2>{certificateCopy[selected].title}</h2><img src={certificateCopy[selected].image} alt={certificateCopy[selected].alt || certificateCopy[selected].title} /></div></div>}</section>
-}
-
 function HomeJourney({ journey }) {
   const stages = [
     { title: journey.schoolTitle, subtitle: journey.schoolSubtitle, text: journey.schoolText, image: journey.schoolImage, alt: 'DePaul School campus in Visakhapatnam', link: ['Visit DePaul School', 'https://depaulsvizag.com'] },
@@ -552,11 +662,9 @@ function HomeJourney({ journey }) {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true)
-  useEffect(() => { const timer = window.setTimeout(() => setIsLoading(false), 2000); return () => window.clearTimeout(timer) }, [])
+  const [isLoading] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [mode, setMode] = useState(() => window.localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light')
-  const [showCertificates, setShowCertificates] = useState(() => window.location.hash === '#certificates')
+  const [mode, setMode] = useState('light')
   const [showJourney, setShowJourney] = useState(() => window.location.hash === '#journey')
   const [showWork, setShowWork] = useState(() => window.location.hash === '#my-work')
   const [showAdmin, setShowAdmin] = useState(() => window.location.hash === '#admin')
@@ -587,9 +695,12 @@ function App() {
 
   const openPageOrScroll = (page) => {
     const isMobile = window.innerWidth <= 900
+    if (page === 'milestones') {
+      scrollToId('milestones')
+      return
+    }
     if (!isMobile) {
-      if (page === 'certificates') scrollToId('home-certificates')
-      else if (page === 'journey') scrollToId('home-journey')
+      if (page === 'journey') scrollToId('home-journey')
       else if (page === 'contact') { closeMenu(); setShowContact(true) }
       return
     }
@@ -599,8 +710,7 @@ function App() {
     window.setTimeout(() => {
       setDetailTransition(false)
       setTransitionText('LOADING PROJECT')
-      if (page === 'certificates') setShowCertificates(true)
-      else if (page === 'journey') setShowJourney(true)
+      if (page === 'journey') setShowJourney(true)
       else if (page === 'contact') setShowContactPage(true)
       window.scrollTo({ top: 0, behavior: 'auto' })
     }, 650)
@@ -616,7 +726,6 @@ function App() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setShowCertificates(window.location.hash === '#certificates')
       setShowJourney(window.location.hash === '#journey')
       setShowWork(window.location.hash === '#my-work')
       setShowAdmin(window.location.hash === '#admin')
@@ -645,19 +754,17 @@ function App() {
 
   const toggleTheme = () => setMode((currentMode) => currentMode === 'dark' ? 'light' : 'dark')
 
-  if (showCertificates) return <Certificates mode={mode} onToggle={toggleTheme} certificateCopy={certificateCopy} />
-  if (showJourney) return <Journey mode={mode} onToggle={toggleTheme} journey={journey} />
-  if (showWork) return <MyWork mode={mode} onToggle={toggleTheme} work={work} />
+  if (showJourney) return <><Journey mode={mode} onToggle={toggleTheme} journey={journey} /><FountainPenOverlay key="journey" pageKey="journey" mode={mode} /></>
+  if (showWork) return <><MyWork mode={mode} onToggle={toggleTheme} work={work} /><FountainPenOverlay key="my-work" pageKey="my-work" mode={mode} /></>
   if (showAdmin) return <AdminPortal mode={mode} onToggle={toggleTheme} journey={journey} setJourney={setJourney} certificateCopy={certificateCopy} setCertificateCopy={setCertificateCopy} work={work} setWork={setWork} />
-  if (showContactPage) return <main className={`contact-page page-theme--${mode}`}><PageHeader mode={mode} onToggle={onToggle} /><a className="certificates-back certificates-back--floating" href="#top" onClick={(e) => { e.preventDefault(); setShowContactPage(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><span>←</span> Back to portfolio</a><ContactForm /></main>
+  if (showContactPage) return <><main className={`contact-page page-theme--${mode}`}><PageHeader mode={mode} onToggle={toggleTheme} /><a className="certificates-back certificates-back--floating" href="#top" onClick={(e) => { e.preventDefault(); setShowContactPage(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><span>←</span> Back to portfolio</a><ContactForm /></main><FountainPenOverlay key="contact" pageKey="contact" mode={mode} /></>
 
   return (
     <>
-      {isLoading && <div className="start-loader" aria-hidden="true"><img className="start-loader__person" src={profilePhoto} alt="Dhanunjay" /><div className="start-loader__panel" /></div>}
       {detailTransition && <div className="detail-transition" aria-hidden="true"><span>{transitionText}</span></div>}
       {selectedWork && <WorkDetail item={selectedWork} onBack={closeWork} />}
 
-      <button className={logoSpinning ? 'huyml-rail huyml-rail--spinning' : 'huyml-rail'} type="button" aria-label="Go to home" onClick={() => { setLogoSpinning(true); window.setTimeout(() => { setLogoSpinning(false); closeMenu(); setShowCertificates(false); setShowJourney(false); setShowWork(false); setShowAdmin(false); setShowAbout(false); setShowContact(false); setShowContactPage(false); setSelectedWork(null); window.scrollTo({ top: 0, behavior: 'smooth' }) }, 600) }}><span className="huyml-rail__logo">D<br />H<br />A<br />N<br />U<br />N<br />J<br />A<br />Y</span><span>Visakhapatnam, India</span></button>
+      <button className={logoSpinning ? 'huyml-rail huyml-rail--spinning' : 'huyml-rail'} type="button" aria-label="Go to home" onClick={() => { setLogoSpinning(true); window.setTimeout(() => { setLogoSpinning(false); closeMenu(); setShowJourney(false); setShowWork(false); setShowAdmin(false); setShowAbout(false); setShowContact(false); setShowContactPage(false); setSelectedWork(null); window.scrollTo({ top: 0, behavior: 'smooth' }) }, 600) }}><span className="huyml-rail__logo">D<br />H<br />A<br />N<br />U<br />N<br />J<br />A<br />Y</span><span>Visakhapatnam, India</span></button>
       {showMeta && work[focusedWork] && <div className="huyml-meta" aria-hidden="true"><p><span>Role / Type</span>{work[focusedWork].status || 'Selected build'}</p><p><span>Project</span>{work[focusedWork].title}</p><p>{work[focusedWork].github_url && <a href={work[focusedWork].github_url} target="_blank" rel="noreferrer">GitHub ↗</a>} {work[focusedWork].live_url && <a href={work[focusedWork].live_url} target="_blank" rel="noreferrer">Open project ↗</a>}</p></div>}
 
       <main className={`portfolio huyml-home page-theme--${mode} ${isLoading ? 'portfolio--waiting' : ''}`}>
@@ -667,7 +774,7 @@ function App() {
           <nav className={menuOpen ? 'nav nav--open' : 'nav'} aria-label="Main navigation">
             <button className="nav__link-button" type="button" onClick={() => { closeMenu(); setShowAbout(true) }}>About</button>
             <button className="nav__link-button" type="button" onClick={() => scrollToId('work')}>Work</button>
-            <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('certificates')}>Certificates</button>
+            <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('milestones')}>Milestones</button>
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('journey')}>Journey</button>
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('contact')}>Contact</button>
           </nav>
@@ -679,16 +786,18 @@ function App() {
           <figure className="hero__top-photo"><img src={heroTopPhoto} alt="Dhanunjay Reddy in a group photo" /><figcaption>A memorable photo with Sid Ahmed and my best friend. Had a good time</figcaption></figure>
           <div className="hero__heading"><p className="eyebrow">Hello, I&apos;m</p><h1>DHANUNJAY<br />REDDY</h1><p className="hero__role">AI &amp; product builder · 2nd-year B.Tech CSE, Andhra University · IIT Madras BS</p><p className="hero__intro">Hello, I am Dhanunjay, 18. I turn ambitious ideas into polished, real-world experiences.</p><div className="hero__actions"><button type="button" onClick={() => scrollToId('work')}>View My Work ↓</button></div></div>
           <figure className="hero__portrait"><img src={profilePhoto} alt="Dhanunjay in Visakhapatnam" /><figcaption>creative technologist · visakhapatnam, india</figcaption></figure>
-          <div className="hero__aside">B.Tech CSE (Core)<br />Andhra University / 2029<br /><span>CGPA 8.44 · 2nd year</span></div>
+          <div className="hero__aside">B.Tech CSE (Core)<br />Andhra University / 2029<br /><span>CGPA 8.56 · 2nd year</span></div>
           <section className="skills-strip skills-strip--hero" aria-label="Skills"><p className="section-label">What I work with</p><div className="skills-strip__list">{skills.map(([category, items], skillIndex) => <div className="glass-card" key={category}><span className="glass-card__number">{String(skillIndex + 1).padStart(2, '0')}</span><img className="glass-card__photo" src={[skillProgramming, skillWeb, skillAi, skillProduct][skillIndex]} alt={category} loading="lazy" /><div><h3>{category}</h3><p>{items}</p></div></div>)}</div></section>
           <a className="scroll-cue" href="#work" onClick={(e) => { e.preventDefault(); scrollToId('work') }}><span>Scroll to explore</span><b>↓</b></a>
         </section>
 
         <SkillsMarquee />
 
-        <WorkCarousel work={work} onFocus={setFocusedWork} onOpen={openWork} />
+        <WorkCarousel work={work.filter((item) => FEATURED_WORK_IDS.has(item.id))} onFocus={setFocusedWork} onOpen={openWork} />
 
-        <HomeCertificates certificateCopy={certificateCopy} />
+        <LoadMoreWorkBar totalCount={work.length} />
+
+        <KeyMilestones items={KEY_MILESTONES} />
 
         <HomeJourney journey={journey} />
 
@@ -698,6 +807,10 @@ function App() {
         {showAbout && <AboutModal onClose={() => setShowAbout(false)} />}
         {showContact && <ContactModal onClose={() => setShowContact(false)} />}
       </main>
+      <FountainPenOverlay
+        active={!selectedWork && !showAbout && !showContact}
+        mode={mode}
+      />
     </>
   )
 }
