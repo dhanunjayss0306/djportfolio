@@ -102,6 +102,30 @@ function AdminIcon() {
   return <a className="admin-icon" href="#admin" aria-label="Open admin portal" title="Admin portal">Admin</a>
 }
 
+function ThemeToggle({ mode, onToggle }) {
+  const isDark = mode === 'dark'
+  return (
+    <button
+      className="fp-theme-toggle"
+      type="button"
+      onClick={onToggle}
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Light mode' : 'Dark mode'}
+    >
+      {isDark ? (
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      )}
+    </button>
+  )
+}
+
 function VisualField({ mode }) {
   return <div className={`visual-field visual-field--${mode}`} aria-hidden="true">{mode === 'dark' ? <div className="dark-field" /> : <div className="light-field__rings"><i /><i /><i /></div>}</div>
 }
@@ -153,8 +177,8 @@ function PetWidget() {
   </>
 }
 
-function PageHeader() {
-  return <><header className="site-header"><LogoCube /><div className="header-tools"><a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a><SocialLinks /><AdminIcon /></div></header><PetWidget /></>
+function PageHeader({ mode, onToggle }) {
+  return <><header className="site-header"><LogoCube /><div className="header-tools"><a className="nav__link-button" href="/dhanunjay-reddy-cv.pdf" target="_blank" rel="noreferrer">CV ↗</a><SocialLinks /><AdminIcon /><ThemeToggle mode={mode} onToggle={onToggle} /></div></header><PetWidget /></>
 }
 
 function Journey({ mode, onToggle, journey }) {
@@ -778,7 +802,7 @@ function App() {
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('journey')}>Journey</button>
             <button className="nav__link-button" type="button" onClick={() => openPageOrScroll('contact')}>Contact</button>
           </nav>
-          <div className="header-tools"><ISTClock /><SocialLinks /><AdminIcon /></div>
+          <div className="header-tools"><ISTClock /><SocialLinks /><AdminIcon /><ThemeToggle mode={mode} onToggle={toggleTheme} /></div>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label="Toggle navigation"><span /><span /><span /></button>
         </header>
 

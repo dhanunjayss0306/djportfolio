@@ -268,6 +268,17 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
   useEffect(() => {
     st.current.inkColor = inkColor
     document.documentElement.style.setProperty('--fp-ink', inkColor)
+    // Refresh already-drawn SVG ink strokes when switching light/dark theme so ink stays legible
+    st.current.pieces.forEach((p) => {
+      if ((p.type === 'ink' || p.type === 'thread') && p.el && p.color) {
+        p.color = inkColor
+        p.el.setAttribute('stroke', inkColor)
+      }
+    })
+    if (st.current.heroSwoosh?.el) {
+      st.current.heroSwoosh.color = inkColor
+      st.current.heroSwoosh.el.setAttribute('stroke', inkColor)
+    }
   }, [inkColor])
 
   const clearDoodle = () => {
