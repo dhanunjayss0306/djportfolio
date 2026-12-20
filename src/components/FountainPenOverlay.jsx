@@ -622,19 +622,35 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
         }
       }
 
-      // 2. Work section (sticky 3D carousel): track pen gracefully beside the right-side project matter!
+      // 2. Work section: stacked cards ticked on mobile, looping right-side track on desktop sticky 3D carousel!
       const workSec = document.getElementById('work')
       if (workSec) {
-        const wr = docRect(workSec)
-        const listEl = workSec.querySelector('.work-carousel__list')
-        const listRight = listEl ? (listEl.getBoundingClientRect().right + window.scrollX) : (docW - 56)
-        const marginX = Math.min(docW - 34, Math.max(docW * 0.74, listRight - 24))
-        addInk(buildThreadPath(cursor, { x: marginX, y: wr.top + 80 }, 1, true), 't-to-work', { isThread: true, width: 2.3 })
-        const segCount = Math.max(4, Math.round(wr.height / 720))
-        for (let k = 1; k <= segCount; k++) {
-          const yNext = wr.top + 80 + ((wr.height - 160) * k) / segCount
-          const xNext = marginX + (k % 2 === 0 ? -18 : 12)
-          addInk(buildThreadPath(cursor, { x: xNext, y: yNext }, k + 1, k % 2 === 1), `t-work-rail-${k}`, { isThread: true, width: 2.1 })
+        if (workSec.classList.contains('fp-mobile-work')) {
+          const wh2 = workSec.querySelector('h2')
+          if (wh2) {
+            const wl = measureLines(wh2)
+            if (wl[0]) addInk(buildThreadPath(cursor, { x: wl[0].left - 4, y: wl[0].cy }, 1, true), 't-mwork-h', { isThread: true, width: 2.1 })
+            addWrite(wh2, 'w-mwork-h', { minBudget: 26 })
+          }
+          workSec.querySelectorAll('.fp-m-work-card').forEach((card, i) => {
+            const r = docRect(card)
+            const tx = r.right - 28
+            const ty = r.top + 10
+            addMove({ x: tx, y: ty + 9 }, `m-mwork-${i}`)
+            addInk(`M ${tx.toFixed(1)} ${(ty + 9).toFixed(1)} L ${(tx + 7).toFixed(1)} ${(ty + 17).toFixed(1)} L ${(tx + 20).toFixed(1)} ${(ty + 2).toFixed(1)}`, `tick-mwork-${i}`, { width: 2.6 })
+          })
+        } else {
+          const wr = docRect(workSec)
+          const listEl = workSec.querySelector('.work-carousel__list')
+          const listRight = listEl ? (listEl.getBoundingClientRect().right + window.scrollX) : (docW - 56)
+          const marginX = Math.min(docW - 34, Math.max(docW * 0.74, listRight - 24))
+          addInk(buildThreadPath(cursor, { x: marginX, y: wr.top + 80 }, 1, true), 't-to-work', { isThread: true, width: 2.3 })
+          const segCount = Math.max(4, Math.round(wr.height / 720))
+          for (let k = 1; k <= segCount; k++) {
+            const yNext = wr.top + 80 + ((wr.height - 160) * k) / segCount
+            const xNext = marginX + (k % 2 === 0 ? -18 : 12)
+            addInk(buildThreadPath(cursor, { x: xNext, y: yNext }, k + 1, k % 2 === 1), `t-work-rail-${k}`, { isThread: true, width: 2.1 })
+          }
         }
       }
 
@@ -1216,7 +1232,7 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
       <img
         className="fp-wax-seal"
         ref={sealRef}
-        src="/props/seal.png"
+        src={`${import.meta.env.BASE_URL}props/seal.png`}
         alt=""
         width="299"
         height="300"
@@ -1227,7 +1243,7 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
         <img
           className="fp-pen-img"
           ref={penImgRef}
-          src="/props/pen.png"
+          src={`${import.meta.env.BASE_URL}props/pen.png`}
           alt=""
           width="395"
           height="393"
@@ -1252,7 +1268,7 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
         title="Dip pen to change ink colour"
       >
         <span className="fp-bottle-img-wrap">
-          <img src="/props/bottle.png" alt="" width="313" height="373" draggable="false" />
+          <img src={`${import.meta.env.BASE_URL}props/bottle.png`} alt="" width="313" height="373" draggable="false" />
           <svg className="fp-bottle-mouth" viewBox="0 0 313 373" aria-hidden="true">
             <ellipse cx="151.7" cy="85.5" rx="47.5" ry="12.5" fill={inkColor} opacity="0.78" />
             <ellipse ref={rippleRef} className="fp-ink-ripple" cx="151.7" cy="85.5" rx="10" ry="3" />

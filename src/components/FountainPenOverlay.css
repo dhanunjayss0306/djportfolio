@@ -673,20 +673,176 @@ html[data-theme="dark"] .home-journey__step {
   border-color: #262933 !important;
 }
 
-/* Mobile 390px polish: eliminate body margin + .hero__top-photo negative margin blowout */
+/* Mobile stacked Selected Work cards (eliminates broken sticky 720vh white screen!) */
+.fp-mobile-work {
+  max-width: 100%;
+  padding: 56px 16px 24px !important;
+}
+.fp-mobile-work h2 {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: clamp(26px, 7.2vw, 36px);
+  text-transform: uppercase;
+  margin: 6px 0 18px;
+  line-height: 1;
+}
+.fp-mobile-work-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.fp-m-work-card {
+  background: #fff;
+  border: 1px solid #d4d7df;
+  overflow: hidden;
+  padding: 0 !important;
+  margin: 0 !important;
+  cursor: pointer;
+}
+[data-theme="dark"] .fp-m-work-card {
+  background: #171920;
+  border-color: #2a2d37;
+}
+.fp-m-work-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #eceef2;
+  border-bottom: 1px solid #e4e6ec;
+}
+[data-theme="dark"] .fp-m-work-thumb {
+  background: #1f222c;
+  border-bottom-color: #2a2d37;
+}
+.fp-m-work-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.fp-m-work-thumb--ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Archivo', sans-serif;
+  font-weight: 900;
+  font-size: 36px;
+  color: #1b2560;
+}
+.fp-m-work-body {
+  padding: 14px 15px 16px;
+}
+.fp-m-work-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.fp-m-work-meta .work-stacked__number {
+  font-family: 'Inter', 'Archivo', sans-serif;
+  font-size: 13px !important;
+  font-weight: 800;
+  color: #1b2560;
+}
+[data-theme="dark"] .fp-m-work-meta .work-stacked__number {
+  color: #8ca4ff;
+}
+.fp-m-work-meta .project__type {
+  font-size: 10px !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 !important;
+  color: #555966;
+}
+[data-theme="dark"] .fp-m-work-meta .project__type {
+  color: #a3a8b8;
+}
+.fp-m-work-body h3 {
+  font-family: 'Archivo', sans-serif;
+  font-weight: 800;
+  font-size: 18px !important;
+  line-height: 1.15;
+  margin: 0 0 6px !important;
+  text-transform: uppercase;
+}
+.fp-m-work-body p {
+  font-size: 12.5px !important;
+  line-height: 1.48 !important;
+  margin: 0 0 10px !important;
+  color: #3f434e;
+}
+[data-theme="dark"] .fp-m-work-body p {
+  color: #c8cbd6;
+}
+.fp-m-work-cta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b2560;
+  border-bottom: 1.5px solid #1b2560;
+}
+[data-theme="dark"] .fp-m-work-cta {
+  color: #8ca4ff;
+  border-bottom-color: #8ca4ff;
+}
+
+/* Complete compact mobile redesign (<= 768px): crisp sizes, 4+ scrolling skill chips, zero overflow/white gaps */
 @media (max-width: 768px) {
   html, body {
     margin: 0 !important;
     padding: 0 !important;
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100% !important;
+    font-size: 14px;
   }
+  .site-header {
+    padding: 10px 14px !important;
+  }
+  .logo-cube {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .admin-icon {
+    font-size: 11px !important;
+  }
+  .fp-theme-toggle {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .fp-pen-wrap {
+    width: 78px !important;
+  }
+  .fp-bottle-btn {
+    right: 10px !important;
+    bottom: 10px !important;
+  }
+  .fp-bottle-img-wrap {
+    width: 38px !important;
+  }
+  .fp-bottle-note {
+    font-size: 12.5px !important;
+    padding: 2px 6px !important;
+    margin-bottom: 8px !important;
+  }
+  .pet-widget {
+    left: 10px !important;
+    bottom: 10px !important;
+    transform: scale(0.76) !important;
+    transform-origin: left bottom !important;
+  }
+
+  /* Compact Hero */
   .huyml-home .hero--huyml {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
-    padding: 104px 16px 64px !important;
+    padding: 78px 16px 36px !important;
     margin: 0 !important;
+    gap: 14px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
@@ -704,42 +860,269 @@ html[data-theme="dark"] .home-journey__step {
     margin-right: 0 !important;
     box-sizing: border-box !important;
   }
-  .huyml-home .hero--huyml .hero__heading h1 {
-    font-size: clamp(32px, 10vw, 56px) !important;
-    max-width: 100% !important;
-    overflow-wrap: anywhere;
+  .huyml-home .hero--huyml .hero__heading .eyebrow {
+    font-size: 10.5px !important;
+    letter-spacing: 0.14em !important;
+    margin: 0 0 4px !important;
   }
-  .hero__role,
-  .hero__intro,
-  .hero__top-photo figcaption,
-  .hero__portrait figcaption {
+  .huyml-home .hero--huyml .hero__heading h1 {
+    font-size: clamp(29px, 8.8vw, 42px) !important;
+    line-height: 0.96 !important;
+    margin: 4px 0 8px !important;
     max-width: 100% !important;
-    overflow-wrap: break-word;
+  }
+  .huyml-home .hero--huyml .hero__role {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    margin: 0 0 6px !important;
+  }
+  .huyml-home .hero--huyml .hero__intro {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 0 12px !important;
   }
   .huyml-home .hero__actions button {
     width: 100% !important;
     max-width: 100% !important;
+    padding: 11px 16px !important;
+    font-size: 11.5px !important;
     box-sizing: border-box !important;
   }
-  .header-tools {
+  .hero__top-photo {
+    margin-bottom: 6px !important;
+  }
+  .hero__top-photo figcaption,
+  .hero__portrait figcaption {
+    font-size: 9.5px !important;
+    padding: 18px 10px 8px !important;
+    line-height: 1.3 !important;
+  }
+  .hero__portrait img {
+    max-height: 300px !important;
+    object-fit: cover !important;
+    object-position: top center !important;
+  }
+  .hero__aside {
+    font-size: 11.5px !important;
+    line-height: 1.45 !important;
+    margin-top: 2px !important;
+  }
+  .scroll-cue {
+    font-size: 10.5px !important;
+    padding-top: 6px !important;
+  }
+
+  /* Compact "WHAT I WORK WITH" cards on phone */
+  .skills-strip--hero {
+    margin-top: 8px !important;
+    padding: 0 !important;
+  }
+  .skills-strip--hero .section-label {
+    font-size: 10px !important;
+    margin-bottom: 8px !important;
+  }
+  .skills-strip--hero__list,
+  .skills-strip__list {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
     gap: 8px !important;
   }
-  .fp-theme-toggle {
-    width: 28px;
-    height: 28px;
+  .skills-strip--hero .glass-card {
+    margin-top: 0 !important;
+    transform: none !important;
+    padding: 10px 12px !important;
+    gap: 10px !important;
+    align-items: center !important;
   }
+  .skills-strip--hero .glass-card__number {
+    font-size: 15px !important;
+  }
+  .skills-strip--hero .glass-card__photo {
+    width: 44px !important;
+    height: 44px !important;
+    object-fit: cover !important;
+  }
+  .skills-strip--hero .glass-card h3 {
+    font-size: 14px !important;
+    margin: 0 0 2px !important;
+    line-height: 1.15 !important;
+  }
+  .skills-strip--hero .glass-card p {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
+
+  /* Skills marquee: 4+ compact chips visible at once on a 390px phone! */
+  .logo-marquee {
+    padding: 28px 0 22px !important;
+  }
+  .fp-skills-title-wrap {
+    padding: 0 16px !important;
+    margin-bottom: 12px !important;
+  }
+  .fp-skills-title-wrap .section-label {
+    font-size: 10px !important;
+    margin: 0 !important;
+  }
+  .fp-skills-title-wrap h2 {
+    font-size: clamp(26px, 7.4vw, 34px) !important;
+    margin: 4px 0 0 !important;
+  }
+  .logo-marquee span.rounded-xl {
+    margin-left: 3px !important;
+    margin-right: 3px !important;
+    padding: 6px 9px !important;
+    gap: 5px !important;
+    font-size: 11px !important;
+    border-radius: 8px !important;
+    white-space: nowrap !important;
+  }
+  .logo-marquee span.rounded-xl img {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  /* Load More button */
   .fp-load-more-wrap {
-    padding: 20px 16px 36px;
+    padding: 12px 16px 28px !important;
   }
   .fp-load-more-btn {
     width: 100%;
     justify-content: center;
+    padding: 11px 18px !important;
+    font-size: 11px !important;
   }
-  .fp-skills-title-wrap {
-    padding: 0 20px;
-  }
+
+  /* Compact Key Milestones & Wins */
   .home-milestones {
-    padding: 72px 20px 40px;
+    padding: 44px 16px 28px !important;
+  }
+  .home-milestones .section-label {
+    font-size: 10px !important;
+    margin-bottom: 6px !important;
+  }
+  .home-milestones h2 {
+    font-size: clamp(24px, 6.8vw, 32px) !important;
+    margin: 4px 0 18px !important;
+  }
+  .km-grid {
+    gap: 12px !important;
+  }
+  .km-card {
+    padding: 16px 15px !important;
+  }
+  .km-card__head {
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .km-card__num {
+    font-size: 18px !important;
+  }
+  .km-card__date {
+    font-size: 10px !important;
+    text-align: left;
+  }
+  .km-card__title {
+    font-size: 17px !important;
+    margin-bottom: 6px !important;
+  }
+  .km-card__meta {
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
+  }
+  .km-card__desc {
+    font-size: 12.5px !important;
+    line-height: 1.48 !important;
+    margin-bottom: 12px !important;
+  }
+  .km-card__facts {
+    padding: 10px 0 !important;
+    margin-bottom: 12px !important;
+    gap: 8px !important;
+  }
+  .km-card__facts dt {
+    font-size: 9.5px !important;
+  }
+  .km-card__facts dd {
+    font-size: 12px !important;
+  }
+  .km-btn,
+  .km-status-pill {
+    padding: 8px 12px !important;
+    font-size: 10.5px !important;
+  }
+
+  /* Compact Journey */
+  .home-journey {
+    padding: 44px 16px 28px !important;
+  }
+  .home-journey h2 {
+    font-size: clamp(24px, 6.8vw, 32px) !important;
+    margin: 4px 0 12px !important;
+  }
+  .home-journey__intro {
+    font-size: 13px !important;
+    margin-bottom: 18px !important;
+  }
+  .home-journey__step {
+    padding: 16px 0 !important;
+    gap: 10px !important;
+  }
+  .home-journey__number {
+    font-size: 18px !important;
+  }
+  .home-journey__step h3 {
+    font-size: 17px !important;
+    margin-bottom: 4px !important;
+  }
+  .home-journey__step p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Compact Contact & Footer */
+  .huyml-home .contact-section {
+    padding: 44px 16px 36px !important;
+  }
+  .contact-section__heading h2 {
+    font-size: clamp(24px, 6.8vw, 32px) !important;
+  }
+  .huyml-home .footer {
+    padding: 40px 16px 76px !important;
+  }
+  .footer h2 {
+    font-size: clamp(26px, 7.6vw, 38px) !important;
+  }
+  .footer__email {
+    font-size: 15px !important;
+    word-break: break-all;
+  }
+  .footer__top,
+  .footer__bottom {
+    font-size: 11px !important;
+  }
+
+  /* Compact Work / Journey sub-pages */
+  .work-page__content h1,
+  .journey-hero__content h1 {
+    font-size: clamp(30px, 9vw, 44px) !important;
+  }
+  .work-page__list,
+  .journey-timeline {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .work-item h2 {
+    font-size: 20px !important;
+  }
+  .work-item p {
+    font-size: 12.5px !important;
+  }
+  .header-tools {
+    gap: 8px !important;
   }
 }
 

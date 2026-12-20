@@ -563,8 +563,33 @@ function WorkCarousel({ work, onFocus, onOpen }) {
     const target = section.offsetTop + (index / (count - 1)) * (section.offsetHeight - window.innerHeight)
     window.scrollTo({ top: target, behavior: reduced ? 'auto' : 'smooth' })
   }
-  if (reduced) {
-    return <section className="work-stacked" id="work" aria-label="My work"><p className="section-label">Selected work <span>· {String(count).padStart(2, '0')}</span></p><h2>My work.</h2>{work.map((item, index) => <article className="work-stacked__card" key={item.id}><span className="work-stacked__number">{String(index + 1).padStart(2, '0')}</span><p className="project__type">{item.status || 'Selected build'}</p><h3>{item.title}</h3><p>{item.description}</p><button type="button" onClick={() => onOpen(item)}>Open project <span>↗</span></button></article>)}</section>
+  if (reduced || isMobile) {
+    return (
+      <section className="work-stacked fp-mobile-work" id="work" aria-label="My work">
+        <p className="section-label">Selected work <span>· {String(count).padStart(2, '0')}</span></p>
+        <h2>My work.</h2>
+        <div className="fp-mobile-work-grid">
+          {work.map((item, index) => (
+            <article className="work-stacked__card fp-m-work-card" key={item.id} onClick={() => onOpen(item)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') onOpen(item) }}>
+              {item.image_url ? (
+                <div className="fp-m-work-thumb"><img src={item.image_url} alt={item.title} loading="lazy" /></div>
+              ) : (
+                <div className="fp-m-work-thumb fp-m-work-thumb--ph">{String(index + 1).padStart(2, '0')}</div>
+              )}
+              <div className="fp-m-work-body">
+                <div className="fp-m-work-meta">
+                  <span className="work-stacked__number">{String(index + 1).padStart(2, '0')}</span>
+                  <span className="project__type">{item.status || 'Selected build'}</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="fp-m-work-cta">View details ↗</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
   }
   const span = progress * (count - 1)
   return (
