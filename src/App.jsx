@@ -67,17 +67,24 @@ const defaultJourney = {
   collegeImage: collegePhoto,
   universityImage: andhraPhoto,
   iitImage: iitPhoto,
+  extraStages: [
+    { title: 'SAMARTHA Internship', subtitle: 'Selected · Nyeras', text: 'Selected for the SAMARTHA virtual internship at Nyeras on hackathon performance and merit, running 20 Dec 2026 to 30 Apr 2027.', image: '', alt: '' },
+    { title: 'SAPSS · Vishwakarma Stage 3', subtitle: 'Stage 3 qualified', text: 'Team SAPS qualified for Stage 3 (Prototype Development) of the Vishwakarma Awards 2026-27 with SAPSS, our smart automated public sanitation system. Application VK26-IITH-SC-0531, Sustainable Cities track.', image: '', alt: '' },
+  ],
 }
 
 const defaultCertificateCopy = certificates.map(([title, image, alt], index) => ({ id: `certificate-${index + 1}`, title, image, alt }))
 
 const defaultWork = [
+  { id: 'qubittouch-studio', title: 'QubitTouch Studio', description: 'Interactive quantum learning studio: build circuits, compare Ideal, Noisy and Shots simulators on the same circuit, with challenges, puzzles, roadmap and skill map. IBM Qiskit simulations. SHORE Hackathon CH-68.', github_url: 'https://github.com/dhanunjayss0306/QubitTouch', live_url: '', image_url: '', sort_order: 0, status: 'Hackathon build · Dec 2026' },
+  { id: 'smartride', title: 'SmartRide', description: 'Phone-independent road-safety device concept: GNSS, IMU, ESP32 and 4G, private by default, aggregated hazard data for authorities. Software built; hardware and backend connections in progress.', github_url: 'https://github.com/dhanunjayss0306/SmartRide', live_url: '', image_url: '', sort_order: 0, status: 'IIT Madras CoERS 2027' },
+  { id: 'aupro', title: 'AuPro', description: 'Andhra University student app: FAQ search, study portal with real previous-paper questions, and certificate/document application flows. Live on Vercel.', github_url: 'https://github.com/dhanunjayss0306/AuPro', live_url: 'https://aupro1.vercel.app', image_url: '', sort_order: 0, status: 'Live student app' },
   { id: 'sasyasakhi', title: 'SasyaSakhi', description: 'AI farming assistant in Telugu and English: soil report, crop advice, fertilizer doses, weather and crop calendar. Team Footprints, AgriTech Summit 2026.', github_url: 'https://github.com/dhanunjayss0306/SasyaSakhi', live_url: '', image_url: workSasyasakhi, sort_order: 1, status: 'Hackathon prototype' },
   { id: 'virun', title: 'Virun', description: 'AI-powered tourism marketplace combining personalized itineraries with verified local expertise.', github_url: 'https://github.com/KinGMssN/virun', live_url: 'https://kingmssn.github.io/virun/', image_url: workVirun, sort_order: 2, status: 'Hackathon build' },
   { id: 'vr-fitness-gym', title: 'VR Fitness Gym', description: 'Website for VR Fitness Gym, Visakhapatnam, with static, dynamic and AI options.', github_url: '', live_url: '', image_url: workVrgym, sort_order: 3, status: 'Client website' },
   { id: 'persona', title: 'Persona', description: 'Reminder and planner app: calendar, voice input, journal, reminders, and a personal AI from your own data.', github_url: 'https://github.com/dhanunjayss0306/Persona-', live_url: 'https://dhanunjayss0306.github.io/Persona-/', image_url: workPersona, sort_order: 4, status: 'Fullstack app' },
   { id: 'quantum-routing', title: 'Quantum Geometry Routing', description: 'Hackathon build for quantum geometry routing, with a live frontend and backend.', github_url: 'https://github.com/dhanunjayss0306/quantum-geometry-routing', live_url: 'https://quantum-geometry-routing.pages.dev', image_url: workQuantum, sort_order: 6, status: 'Hackathon build' },
-  { id: 'sapss', title: 'SAPSS', description: 'IoT auto-cleaning concept for high-traffic public toilets. Vishwakarma Awards 2026-27 Stage 2, team lead.', github_url: '', live_url: '', image_url: workSapss, sort_order: 7, status: 'Vishwakarma Stage 2' },
+  { id: 'sapss', title: 'SAPSS', description: 'IoT auto-cleaning concept for high-traffic public toilets. Vishwakarma Awards 2026-27 Stage 3, team lead.', github_url: '', live_url: '', image_url: workSapss, sort_order: 7, status: 'Vishwakarma Stage 3' },
   { id: 'suren-pastries', title: 'Suren Pastries', description: 'Pastry ordering website with accounts and ordering flows. Testing continues.', github_url: '', live_url: 'https://suren-pastries-754v.onrender.com/home', image_url: workSuren, sort_order: 9, status: 'Completed · testing' },
 ]
 
