@@ -796,7 +796,7 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
         })
       }
 
-      // 5. Contact section: label → heading → form fades in!
+      // 5. Contact section: label → heading → write every form label & reveal every field + Send button sequentially!
       const contactSec = document.querySelector('section.contact-section')
       if (contactSec) {
         const cLbl = contactSec.querySelector('.section-label')
@@ -806,14 +806,41 @@ export default function FountainPenOverlay({ active = true, mode = 'light', page
           addWrite(cLbl, 'w-contact-lbl', { fast: true, minBudget: 20 })
         }
         const ch = contactSec.querySelector('h2')
-        const form = markReveal(contactSec.querySelector('form.contact-form'))
         if (ch) {
           const cl = measureLines(ch)
           if (cl[0]) addMove({ x: cl[0].left, y: cl[0].cy }, 'm-contact-h2')
-          addWrite(ch, 'w-contact-sec', {
-            minBudget: 44,
-            onProgress: (p) => { if (form) form.classList.toggle('is-revealed', p >= 0.35) },
+          addWrite(ch, 'w-contact-sec', { minBudget: 40 })
+        }
+        const form = contactSec.querySelector('form.contact-form')
+        if (form) {
+          form.querySelectorAll('label').forEach((lbl, i) => {
+            const span = lbl.querySelector('span')
+            const input = markReveal(lbl.querySelector('input, select, textarea'))
+            if (span) {
+              const sl = measureLines(span)
+              if (sl[0]) addMove({ x: sl[0].left, y: sl[0].cy }, `m-cf-l-${i}`)
+              addWrite(span, `w-cf-l-${i}`, {
+                fast: true,
+                minBudget: 18,
+                onProgress: (p) => { if (input) input.classList.toggle('is-revealed', p >= 0.45) },
+              })
+            } else if (input) {
+              input.classList.add('is-revealed')
+            }
           })
+          const submitBtn = markReveal(form.querySelector('button[type="submit"], .admin-submit'))
+          if (submitBtn) {
+            const br = docRect(submitBtn)
+            addMove({ x: br.left, y: br.cy }, 'm-cf-btn')
+            addInk(smoothPathD([
+              { x: br.left - 4, y: br.bottom + 5 },
+              { x: br.left + br.width * 0.5, y: br.bottom + 8 },
+              { x: br.right + 4, y: br.bottom + 4 },
+            ]), 'u-cf-btn', {
+              width: 2.5,
+              onProgress: (p) => submitBtn.classList.toggle('is-revealed', p > 0.08),
+            })
+          }
         }
       }
 
