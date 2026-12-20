@@ -673,25 +673,36 @@ html[data-theme="dark"] .home-journey__step {
   border-color: #262933 !important;
 }
 
-/* Mobile 390px polish: prevent grid blowout and keep all Hero/header elements strictly inside viewport */
+/* Mobile 390px polish: eliminate body margin + .hero__top-photo negative margin blowout */
 @media (max-width: 768px) {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+  }
   .huyml-home .hero--huyml {
-    grid-template-columns: minmax(0, 1fr) !important;
-    padding-left: 18px !important;
-    padding-right: 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 104px 16px 64px !important;
+    margin: 0 !important;
     width: 100% !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
     overflow-x: clip;
   }
   .huyml-home .hero--huyml > *,
-  .hero__heading,
-  .hero__top-photo,
-  .hero__portrait,
-  .skills-strip--hero {
+  .huyml-home .hero--huyml .hero__heading,
+  .huyml-home .hero--huyml .hero__top-photo,
+  .huyml-home .hero--huyml .hero__portrait,
+  .huyml-home .hero--huyml .skills-strip--hero {
     min-width: 0 !important;
     max-width: 100% !important;
     width: 100% !important;
-    box-sizing: border-box;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
   }
   .huyml-home .hero--huyml .hero__heading h1 {
     font-size: clamp(32px, 10vw, 56px) !important;
@@ -704,6 +715,11 @@ html[data-theme="dark"] .home-journey__step {
   .hero__portrait figcaption {
     max-width: 100% !important;
     overflow-wrap: break-word;
+  }
+  .huyml-home .hero__actions button {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
   }
   .header-tools {
     gap: 8px !important;
