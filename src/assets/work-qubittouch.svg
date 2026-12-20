@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="960" height="600" fill="#1b2560"/>
+  <!-- Browser bar -->
+  <rect x="0" y="0" width="960" height="44" fill="#121944"/>
+  <circle cx="28" cy="22" r="7" fill="#ff5a36"/>
+  <circle cx="52" cy="22" r="7" fill="#f6c445"/>
+  <circle cx="76" cy="22" r="7" fill="#5aa88a"/>
+  <rect x="116" y="13" width="260" height="18" rx="9" fill="#233075"/>
+  <!-- Logo bar -->
+  <rect x="64" y="88" width="120" height="20" rx="10" fill="#f6f2e9" opacity="0.92"/>
+  <rect x="740" y="92" width="52" height="12" rx="6" fill="#f6f2e9" opacity="0.35"/>
+  <rect x="808" y="92" width="52" height="12" rx="6" fill="#f6f2e9" opacity="0.35"/>
+  <!-- Headline bars -->
+  <rect x="64" y="196" width="380" height="36" rx="12" fill="#f6f2e9"/>
+  <rect x="64" y="248" width="320" height="36" rx="12" fill="#f6f2e9"/>
+  <rect x="64" y="300" width="210" height="36" rx="12" fill="#f6f2e9" opacity="0.82"/>
+  <!-- Sublines -->
+  <rect x="64" y="366" width="340" height="14" rx="7" fill="#9eaad8" opacity="0.65"/>
+  <rect x="64" y="392" width="260" height="14" rx="7" fill="#9eaad8" opacity="0.5"/>
+  <!-- Button -->
+  <rect x="64" y="446" width="184" height="52" rx="26" fill="#ff5a36"/>
+  <rect x="108" y="466" width="96" height="12" rx="6" fill="#f6f2e9"/>
+  <!-- Playful quantum circuit motif on right -->
+  <g transform="translate(540,150)">
+    <rect x="0" y="0" width="360" height="340" rx="28" fill="#233075"/>
+    <line x1="36" y1="88" x2="324" y2="88" stroke="#f6f2e9" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+    <line x1="36" y1="170" x2="324" y2="170" stroke="#f6f2e9" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+    <line x1="36" y1="252" x2="324" y2="252" stroke="#f6f2e9" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round"/>
+    <rect x="84" y="60" width="56" height="56" rx="12" fill="#f6f2e9"/>
+    <circle cx="112" cy="88" r="10" fill="#1b2560"/>
+    <line x1="192" y1="88" x2="192" y2="170" stroke="#ff5a36" stroke-width="5"/>
+    <circle cx="192" cy="88" r="11" fill="#ff5a36"/>
+    <circle cx="192" cy="170" r="22" fill="none" stroke="#ff5a36" stroke-width="5"/>
+    <rect x="234" y="224" width="56" height="56" rx="12" fill="#5aa88a"/>
+    <circle cx="262" cy="252" r="10" fill="#f6f2e9"/>
+  </g>
+</svg>
